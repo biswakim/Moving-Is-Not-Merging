@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Zero-shot retention (\% of the better parent's masked-token accuracy) for pretrained BERT parents (Turc et al., 2019), 12 disjoint parent pairs, mean$\pm$sd.}
+\label{tab:bert}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Sinkhorn & Hungarian & None\\
+\midrule
+Bures & $4.6\pm3.1$ & $3.6\pm3.1$ & $3.6\pm3.6$\\
+Euclidean & $3.1\pm5.0$ & $3.4\pm4.6$ & $2.2\pm3.2$\\
+Identity pad & $3.8\pm3.3$ & $3.0\pm3.1$ & $3.7\pm3.5$\\
+Euclidean, matched step & $10.1\pm9.2$ & $6.7\pm7.7$ & $7.4\pm6.3$\\
+\midrule
+Naive averaging & \multicolumn{3}{c}{$3.6\pm3.8$}\\
+Parent B alone & \multicolumn{3}{c}{$100.0\pm0.0$}\\
+\bottomrule
+\end{tabular}
+\end{table}

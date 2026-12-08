@@ -1,0 +1,91 @@
+====================================================================================================
+EXPERIMENT 2 -- depth plans (Bures, no alignment). Retention = % of the better parent.
+====================================================================================================
+
+--- same initialisation (5 pairs) ---
+plan            splits  ret t=.5  disp t=.5  ret@disp*   matched  ret at t=0.4/0.5/0.6
+fgw               12.0     36.97      0.301      36.97     38.15  61.6 / 37.0 / 15.1
+fgw_exact          0.0     31.51      0.315      37.37     37.20  57.1 / 31.5 / 12.7
+fgw_hard           0.0     30.71      0.315      36.61     37.35  56.8 / 30.7 / 11.6
+fgw_rowperm       12.0     41.84      0.311      45.84     43.29  65.7 / 41.8 / 20.5
+proportional       0.0     31.51      0.315      37.37     37.20  57.1 / 31.5 / 12.7
+prop_split        10.0     39.75      0.298      38.57     39.75  63.8 / 39.8 / 18.7
+  disp* = the FGW plan's displacement at t=0.5 in the same pair; ret@disp* interpolates each plan's (displacement, retention) curve over t to that common displacement.
+
+  [same] plans at t=1/2  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  fgw - proportional: FGW - proportional (headline gap)         5    5.46      [3.42, 7.50]   5/5         t   0.0018   0.0088
+  prop_split - proportional: splitting, monotone correspondence  5    8.24      [7.48, 9.00]   5/5  Wilcoxon    0.062     0.12
+  fgw - fgw_hard: splitting, FGW correspondence                 5    6.26      [5.13, 7.40]   5/5         t  0.00011  0.00064
+  fgw - fgw_rowperm: FGW correspondence vs relabelled blocks    5   -4.86    [-10.48, 0.75]   0/5         t    0.074     0.12
+  fgw - prop_split: FGW vs linear-depth correspondence (both split)  5   -2.78    [-5.06, -0.50]   0/5         t    0.028    0.083
+  fgw - fgw_exact: entropic vs exact FGW                        5    5.46      [3.42, 7.50]   5/5         t   0.0018   0.0088
+
+  [same] plans at equal displacement  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  fgw - proportional: FGW - proportional (headline gap)         5   -0.39     [-2.11, 1.33]   2/5         t     0.56        1
+  prop_split - proportional: splitting, monotone correspondence  5    1.20      [0.52, 1.88]   5/5         t   0.0079     0.04
+  fgw - fgw_hard: splitting, FGW correspondence                 5    0.36     [-0.65, 1.38]   3/5         t     0.38        1
+  fgw - fgw_rowperm: FGW correspondence vs relabelled blocks    5   -8.87   [-13.31, -4.43]   0/5         t   0.0052    0.031
+  fgw - prop_split: FGW vs linear-depth correspondence (both split)  5   -1.59     [-3.81, 0.62]   0/5         t     0.12     0.47
+  fgw - fgw_exact: entropic vs exact FGW                        5   -0.39     [-2.11, 1.33]   2/5         t     0.56        1
+
+--- cross initialisation (5 pairs) ---
+plan            splits  ret t=.5  disp t=.5  ret@disp*   matched  ret at t=0.4/0.5/0.6
+fgw               11.8     29.11      0.322      29.11     39.73  54.0 / 29.1 / 10.7
+fgw_exact          0.0     24.33      0.336      29.30     36.07  49.3 / 24.3 / 8.2
+fgw_hard           0.0     24.76      0.336      29.87     36.97  50.4 / 24.8 / 8.1
+fgw_rowperm       11.8     31.52      0.324      32.21     43.63  56.9 / 31.5 / 13.7
+proportional       0.0     24.33      0.336      29.30     36.07  49.3 / 24.3 / 8.2
+prop_split        10.0     31.25      0.320      30.64     40.85  55.2 / 31.2 / 12.3
+  disp* = the FGW plan's displacement at t=0.5 in the same pair; ret@disp* interpolates each plan's (displacement, retention) curve over t to that common displacement.
+
+  [cross] plans at t=1/2  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  fgw - proportional: FGW - proportional (headline gap)         5    4.78      [3.23, 6.33]   5/5         t    0.001   0.0041
+  prop_split - proportional: splitting, monotone correspondence  5    6.92      [5.18, 8.65]   5/5         t  0.00038   0.0019
+  fgw - fgw_hard: splitting, FGW correspondence                 5    4.34      [2.69, 5.99]   5/5         t   0.0019   0.0041
+  fgw - fgw_rowperm: FGW correspondence vs relabelled blocks    5   -2.42     [-6.35, 1.52]   1/5         t     0.16     0.16
+  fgw - prop_split: FGW vs linear-depth correspondence (both split)  5   -2.14    [-2.58, -1.70]   0/5         t  0.00018   0.0011
+  fgw - fgw_exact: entropic vs exact FGW                        5    4.78      [3.23, 6.33]   5/5         t    0.001   0.0041
+
+  [cross] plans at equal displacement  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  fgw - proportional: FGW - proportional (headline gap)         5   -0.20     [-1.57, 1.18]   3/5         t     0.71        1
+  prop_split - proportional: splitting, monotone correspondence  5    1.34     [-0.12, 2.79]   5/5         t    0.064     0.32
+  fgw - fgw_hard: splitting, FGW correspondence                 5   -0.76     [-2.17, 0.65]   1/5         t     0.21     0.62
+  fgw - fgw_rowperm: FGW correspondence vs relabelled blocks    5   -3.11     [-7.57, 1.36]   1/5         t     0.13      0.5
+  fgw - prop_split: FGW vs linear-depth correspondence (both split)  5   -1.53    [-1.98, -1.09]   0/5         t  0.00066    0.004
+  fgw - fgw_exact: entropic vs exact FGW                        5   -0.20     [-1.57, 1.18]   3/5         t     0.71        1
+
+====================================================================================================
+EXPERIMENT 3 -- fine-tuning payoff (15 epochs, lr 0.0003, same data order per pair)
+====================================================================================================
+better parent 51.85%   logit ensemble 54.83%  (mean over 5 pairs)
+child                 ep0      ep1      ep2      ep3      ep5     ep10     ep15  mean 1-15   recover
+naive                1.66    25.56    39.95    44.89    49.62    52.92    53.50      49.00    8.0 (0 never)
+full_t0.50          19.36    48.84    51.32    51.66    51.52    52.31    52.64      51.84    6.0 (0 never)
+bures_t0.25         44.07    51.32    50.72    50.56    50.70    51.56    51.87      51.27   11.5 (1 never)
+matched_t0.25       46.92    51.79    51.08    50.89    50.93    51.71    52.09      51.47    3.8 (1 never)
+parentB             51.85    50.30    49.95    49.88    50.11    51.01    51.48      50.68    0.0 (0 never)
+  recover = first epoch at which the child reaches the better parent's accuracy (mean over runs that did)
+
+  vs spending the same budget on Parent B  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  naive - Parent B fine-tuned, final epoch                      5    2.02      [0.93, 3.11]   5/5  Wilcoxon    0.062     0.19
+  naive - Parent B fine-tuned, mean over epochs                 5   -1.68    [-2.66, -0.70]   0/5         t    0.009    0.045
+  full_t0.50 - Parent B fine-tuned, final epoch                 5    1.16      [0.62, 1.70]   5/5         t   0.0039    0.024
+  full_t0.50 - Parent B fine-tuned, mean over epochs            5    1.16      [0.76, 1.55]   5/5  Wilcoxon    0.062     0.19
+  bures_t0.25 - Parent B fine-tuned, final epoch                5    0.39      [0.07, 0.71]   5/5         t    0.027     0.11
+  bures_t0.25 - Parent B fine-tuned, mean over epochs           5    0.59      [0.46, 0.72]   5/5         t  0.00022   0.0017
+  matched_t0.25 - Parent B fine-tuned, final epoch              5    0.61      [0.11, 1.11]   5/5  Wilcoxon    0.062     0.19
+  matched_t0.25 - Parent B fine-tuned, mean over epochs         5    0.79      [0.62, 0.96]   5/5         t  0.00021   0.0017
+
+  vs naive averaging  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  full_t0.50 - naive, epoch 1                                   5   23.28    [21.85, 24.71]   5/5         t  1.4e-06  5.8e-06
+  full_t0.50 - naive, final epoch                               5   -0.86     [-2.09, 0.37]   1/5         t     0.12     0.12
+  bures_t0.25 - naive, epoch 1                                  5   25.76    [24.73, 26.79]   5/5         t  2.5e-07  1.5e-06
+  bures_t0.25 - naive, final epoch                              5   -1.63    [-2.56, -0.70]   0/5         t   0.0082    0.025
+  matched_t0.25 - naive, epoch 1                                5   26.23    [24.76, 27.70]   5/5         t  9.9e-07  4.9e-06
+  matched_t0.25 - naive, final epoch                            5   -1.41    [-2.29, -0.54]   0/5         t    0.011    0.025

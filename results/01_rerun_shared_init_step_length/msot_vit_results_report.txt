@@ -1,0 +1,122 @@
+================================================================================================
+MSOT on CIFAR-100 ViTs (6L vs 12L): same-seed vs cross-seed parent pairs
+================================================================================================
+Init: Parent A params bit-identical to Parent B's at initialisation -- same seed 100.0%, different seeds 0.7%
+
+Parents (test accuracy %)
+  Parent_A_seed0         51.64
+  Parent_B-12_seed0      51.38
+  Parent_A_seed1         49.74
+  Parent_B-12_seed1      51.85
+  Parent_A_seed2         50.72
+  Parent_B-12_seed2      52.36
+  Parent_A_seed3         50.42
+  Parent_B-12_seed3      52.18
+  Parent_A_seed4         49.22
+  Parent_B-12_seed4      51.48
+
+Residual-stream agreement between A and B (mean over pairs)
+  same   corr in original order 0.570 | after matching 0.570 | patch_embed cosine 0.977
+  cross  corr in original order -0.011 | after matching 0.264 | patch_embed cosine -0.014
+
+Zero-shot retention (% of better parent), mean +- sd over pairs
+method                                same ret   same acc  same disp       cross ret  cross acc cross disp
+naive                              4.96 +- 1.07       2.58      0.617     3.19 +- 0.89       1.66      0.630
+fac_bures_sinkhorn                36.78 +- 5.13      19.10      0.340    37.34 +- 2.36      19.36      0.360
+fac_bures_hungarian               38.19 +- 2.69      19.82      0.301    29.71 +- 4.37      15.41      0.322
+fac_bures_none                    36.97 +- 1.94      19.19      0.301    29.11 +- 5.19      15.10      0.322
+fac_euclidean_sinkhorn             5.60 +- 1.64       2.91      0.514     6.32 +- 1.65       3.27      0.526
+fac_euclidean_hungarian            6.49 +- 1.20       3.37      0.564     6.03 +- 1.79       3.12      0.579
+fac_euclidean_none                 5.02 +- 0.95       2.61      0.581     4.48 +- 1.35       2.32      0.596
+fac_identity_pad_sinkhorn         32.78 +- 6.43      17.02      0.341    31.34 +- 1.77      16.24      0.363
+fac_identity_pad_hungarian        32.90 +- 3.48      17.08      0.315    24.17 +- 4.61      12.54      0.336
+fac_identity_pad_none             30.71 +- 1.96      15.94      0.315    24.76 +- 4.11      12.85      0.336
+fac_euclid_matched_sinkhorn       33.77 +- 3.30      17.53      0.343    38.49 +- 2.95      19.96      0.363
+fac_euclid_matched_hungarian      40.79 +- 3.65      21.17      0.309    39.00 +- 3.74      20.23      0.329
+fac_euclid_matched_none           38.15 +- 3.57      19.80      0.309    39.73 +- 1.97      20.60      0.328
+tsweep_bures_t0.10               100.15 +- 0.31      51.98      0.060    99.91 +- 0.38      51.80      0.064
+tsweep_bures_t0.25                89.17 +- 0.98      46.28      0.150    84.99 +- 1.75      44.07      0.161
+tsweep_euclidean_t0.10            97.64 +- 0.11      50.68      0.116    98.49 +- 0.58      51.07      0.119
+tsweep_euclidean_t0.25            54.33 +- 1.84      28.20      0.291    63.01 +- 1.52      32.67      0.298
+tsweep_euclid_matched_t0.10      100.68 +- 0.59      52.26      0.062   100.57 +- 0.21      52.14      0.066
+tsweep_euclid_matched_t0.25       91.37 +- 0.32      47.42      0.155    90.50 +- 0.85      46.92      0.164
+resal_bures_none                  36.97 +- 1.94      19.19      0.301    28.91 +- 3.15      14.99      0.318
+resal_euclidean_hungarian          6.49 +- 1.20       3.37      0.564     5.55 +- 1.32       2.88      0.577
+macro_proportional                31.51 +- 2.69      16.36      0.315    24.33 +- 4.76      12.62      0.336
+
+--- condition: same (5 pairs) ---
+
+  [same] Interpolation rule at t=1/2  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  Bures - Euclidean (pooled over arms)                        5   31.61    [29.23, 34.00]   5/5        t  3.2e-06  9.7e-06
+  Bures - Euclidean (sinkhorn)                                5   31.18    [26.45, 35.92]   5/5        t  5.2e-05  5.2e-05
+  Bures - Euclidean (hungarian)                               5   31.70    [29.66, 33.74]   5/5        t  1.7e-06  6.9e-06
+  Bures - Euclidean (none)                                    5   31.96    [29.46, 34.46]   5/5        t  3.8e-06  9.7e-06
+
+  [same] Same step vs same distance  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  t=0.10: Bures - Euclidean (same t)                          5    2.51      [2.18, 2.84]   5/5        t    3e-05  0.00012
+  t=0.25: Bures - Euclidean (same t)                          5   34.84    [32.72, 36.96]   5/5        t  1.4e-06  6.9e-06
+  t=0.10: Bures - matched Euclidean (same distance)           5   -0.54     [-1.23, 0.16]   1/5 Wilcoxon     0.12     0.25
+  t=0.25: Bures - matched Euclidean (same distance)           5   -2.20    [-3.71, -0.69]   0/5        t    0.015    0.046
+  t=0.50: Bures - matched Euclidean (pooled arms)             5   -0.25     [-2.20, 1.69]   4/5        t     0.74     0.74
+
+  [same] Alignment mechanism  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  bures: sinkhorn - none                                      5   -0.19     [-5.99, 5.61]   2/5        t     0.93        1
+  bures: hungarian - none                                     5    1.21     [-1.26, 3.69]   4/5        t     0.24     0.98
+  euclidean: sinkhorn - none                                  5    0.58     [-0.76, 1.92]   3/5        t     0.29     0.98
+  euclidean: hungarian - none                                 5    1.47      [0.74, 2.20]   5/5        t   0.0051     0.03
+  identity_pad: sinkhorn - none                               5    2.07    [-6.38, 10.51]   4/5        t     0.53        1
+  identity_pad: hungarian - none                              5    2.19     [-1.72, 6.10]   4/5        t     0.19     0.97
+
+  [same] Baselines and diagnostics  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  full pipeline - naive averaging                             5   31.83    [25.19, 38.46]   5/5        t  0.00018  0.00037
+  full pipeline - Parent B                                    5  -63.11  [-69.46, -56.77]   0/5        t    1e-05  3.1e-05
+  full pipeline - reduced (proportional, no align)            5    5.27      [1.37, 9.17]   5/5        t     0.02     0.02
+  Bures/none: residual-aligned - not                          5    0.00                --   0/5       --      nan      nan
+
+--- condition: cross (5 pairs) ---
+
+  [cross] Interpolation rule at t=1/2  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  Bures - Euclidean (pooled over arms)                        5   26.44    [22.33, 30.56]   5/5        t  5.8e-05  0.00017
+  Bures - Euclidean (sinkhorn)                                5   31.02    [26.63, 35.42]   5/5        t    4e-05  0.00016
+  Bures - Euclidean (hungarian)                               5   23.68    [18.66, 28.71]   5/5        t   0.0002  0.00039
+  Bures - Euclidean (none)                                    5   24.63    [19.15, 30.10]   5/5        t  0.00024  0.00039
+
+  [cross] Same step vs same distance  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  t=0.10: Bures - Euclidean (same t)                          5    1.41      [0.92, 1.91]   5/5        t   0.0014   0.0055
+  t=0.25: Bures - Euclidean (same t)                          5   21.98    [18.06, 25.91]   5/5        t   0.0001   0.0005
+  t=0.10: Bures - matched Euclidean (same distance)           5   -0.66    [-0.94, -0.38]   0/5        t   0.0028   0.0069
+  t=0.25: Bures - matched Euclidean (same distance)           5   -5.51    [-8.54, -2.48]   0/5        t   0.0072   0.0072
+  t=0.50: Bures - matched Euclidean (pooled arms)             5   -7.02    [-9.84, -4.20]   0/5        t   0.0023   0.0069
+
+  [cross] Alignment mechanism  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  bures: sinkhorn - none                                      5    8.24     [1.09, 15.38]   5/5        t    0.033     0.19
+  bures: hungarian - none                                     5    0.61     [-1.20, 2.42]   3/5        t      0.4     0.81
+  euclidean: sinkhorn - none                                  5    1.84     [-0.18, 3.86]   4/5        t    0.065      0.2
+  euclidean: hungarian - none                                 5    1.55      [0.01, 3.09]   5/5        t    0.049      0.2
+  identity_pad: sinkhorn - none                               5    6.57     [0.95, 12.19]   5/5        t    0.031     0.19
+  identity_pad: hungarian - none                              5   -0.59     [-2.84, 1.66]   2/5        t     0.51     0.81
+
+  [cross] Baselines and diagnostics  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  full pipeline - naive averaging                             5   34.15    [31.32, 36.98]   5/5        t  4.7e-06  1.4e-05
+  full pipeline - Parent B                                    5  -62.66  [-65.59, -59.73]   0/5        t  4.8e-07  1.9e-06
+  full pipeline - reduced (proportional, no align)            5   13.01     [6.92, 19.11]   5/5        t    0.004   0.0081
+  Bures/none: residual-aligned - not                          5   -0.20     [-4.96, 4.56]   3/5        t     0.91     0.91
+
+--- same-seed minus cross-seed (paired by Parent A, n=5) ---
+
+  Effect of shared initialisation  (Holm within family)
+  comparison                                                  n    diff            95% CI  wins     test        p   p_holm
+  fac_bures_sinkhorn: same - cross                            5   -0.56     [-9.13, 8.02]   2/5        t     0.87        1
+  fac_bures_none: same - cross                                5    7.87    [-0.38, 16.11]   4/5        t    0.057     0.23
+  fac_euclidean_hungarian: same - cross                       5    0.46     [-2.25, 3.17]   3/5        t     0.66        1
+  naive: same - cross                                         5    1.77      [0.35, 3.18]   5/5        t    0.026     0.13
+  tsweep_bures_t0.25: same - cross                            5    4.18      [1.02, 7.33]   5/5        t    0.021     0.13
+  tsweep_euclid_matched_t0.25: same - cross                   5    0.87     [-0.24, 1.97]   5/5        t    0.094     0.28

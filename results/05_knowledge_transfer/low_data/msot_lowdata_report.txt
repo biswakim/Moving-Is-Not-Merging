@@ -1,0 +1,296 @@
+=== Tiny-ImageNet class split, independent initialisation: LOW-DATA fine-tuning (20 epochs on a fraction of all 200 classes)
+  zero-shot (shared by all fractions): ensemble 32.60  B_ft 19.79  A_ft 22.52  B_head 10.69  rand_head 10.34  rot65_head 3.16  rot80_head 0.98  ramp65_head 1.80  naive 0.80  msot 8.76
+
+--- 1% of the training images (5 pairs)
+  child                                            ep0     ep1     ep2     ep5    ep10    ep15    ep20  mean1-E  A half  B half
+  Parent B, fine-tuned                           19.79   19.50   18.50   17.84   18.04   18.20   18.19    18.16    0.51   35.88
+  Parent A, fine-tuned (6 layers)                22.52   22.25   21.13   20.33   20.11   19.89   19.93    20.22   39.76    0.10
+  Parent B + stitched head                       10.69   11.40   12.69   14.27   14.74   14.90   14.87    14.39    9.55   20.18
+  CONTROL: random ramp + stitched head           10.34   13.15   15.46   17.31   17.30   17.20   17.16    16.92   12.10   22.22
+  OURS: rotation + Bures ramp 0.65 + head         3.16    4.90    6.94    9.44   10.43   10.71   10.76     9.81    7.95   13.58
+  rotation + Bures ramp 0.8 + head                0.98    1.65    2.92    5.61    7.25    7.57    7.55     6.41    6.67    8.43
+  Bures ramp 0.65 + head, no rotation             1.80    2.88    3.80    6.77    8.22    8.43    8.47     7.38    5.74   11.20
+  naive averaging                                 0.80    1.33    2.14    4.13    5.39    5.91    5.95     4.85    7.77    4.13
+  MSOT pipeline (paper)                           8.76   10.54   11.78   13.50   13.22   13.17   13.15    13.04    0.28   26.03
+
+  1% data, after 1 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -8.24    [-8.71, -7.78]   0/5         t    1e-06  8.8e-06
+  rotation ramp 0.8 + head - CONTROL                            5  -11.50  [-12.12, -10.87]   0/5         t  8.8e-07  8.8e-06
+  ramp + head, no rotation - CONTROL                            5  -10.27   [-11.24, -9.30]   0/5         t  7.9e-06  3.9e-05
+  naive averaging - CONTROL                                     5  -11.81  [-12.46, -11.17]   0/5         t    9e-07  8.8e-06
+  ours - B + head (layers beyond the head)                      5   -6.50    [-7.60, -5.40]   0/5         t    8e-05  0.00016
+  B + head - B (the head alone)                                 5   -8.10    [-9.16, -7.04]   0/5         t  2.9e-05  0.00012
+  CONTROL - B + head (warm restart)                             5    1.74      [0.45, 3.04]   5/5         t     0.02     0.02
+  Parent B + stitched head - better fine-tuned parent           5  -10.85   [-12.29, -9.40]   0/5         t  3.2e-05  0.00012
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -9.10    [-9.82, -8.38]   0/5         t  3.9e-06  2.4e-05
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5  -17.35  [-18.16, -16.54]   0/5         t  4.8e-07  5.3e-06
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -20.60  [-21.40, -19.80]   0/5         t  2.3e-07  3.2e-06
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -19.37  [-19.93, -18.81]   0/5         t    7e-08  1.1e-06
+  naive averaging - better fine-tuned parent                    5  -20.91  [-21.81, -20.01]   0/5         t  3.4e-07  4.1e-06
+  MSOT pipeline (paper) - better fine-tuned parent              5  -11.71  [-12.44, -10.98]   0/5         t  1.5e-06  1.1e-05
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -27.70  [-28.58, -26.83]   0/5         t    1e-07  1.5e-06
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -19.46  [-20.25, -18.67]   0/5         t  2.8e-07  3.6e-06
+  naive averaging - ensemble (zero-shot)                        5  -31.27  [-31.94, -30.60]   0/5         t  2.1e-08  3.6e-07
+
+  1% data, after 5 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -7.88    [-8.47, -7.29]   0/5         t  3.2e-06  2.5e-05
+  rotation ramp 0.8 + head - CONTROL                            5  -11.70  [-12.05, -11.35]   0/5         t  7.9e-08  1.3e-06
+  ramp + head, no rotation - CONTROL                            5  -10.54   [-11.48, -9.61]   0/5         t  6.1e-06  3.7e-05
+  naive averaging - CONTROL                                     5  -13.18  [-14.00, -12.37]   0/5         t  1.5e-06  1.6e-05
+  ours - B + head (layers beyond the head)                      5   -4.83    [-5.62, -4.04]   0/5         t  7.1e-05  0.00034
+  B + head - B (the head alone)                                 5   -3.57    [-4.27, -2.87]   0/5         t  0.00015  0.00039
+  CONTROL - B + head (warm restart)                             5    3.04      [2.55, 3.54]   5/5         t  6.8e-05  0.00034
+  Parent B + stitched head - better fine-tuned parent           5   -6.06    [-7.22, -4.91]   0/5         t  0.00013  0.00039
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -3.02    [-3.74, -2.30]   0/5         t   0.0003  0.00039
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5  -10.90  [-11.66, -10.13]   0/5         t  2.5e-06  2.2e-05
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -14.72  [-15.14, -14.31]   0/5         t  6.3e-08  1.1e-06
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -13.56  [-14.70, -12.42]   0/5         t    5e-06  3.5e-05
+  naive averaging - better fine-tuned parent                    5  -16.20  [-17.03, -15.38]   0/5         t  6.8e-07  8.8e-06
+  MSOT pipeline (paper) - better fine-tuned parent              5   -6.83    [-7.27, -6.40]   0/5         t  1.6e-06  1.6e-05
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -23.17  [-23.92, -22.41]   0/5         t  1.2e-07  1.6e-06
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -15.29  [-16.16, -14.42]   0/5         t    1e-06  1.3e-05
+  naive averaging - ensemble (zero-shot)                        5  -28.47  [-29.33, -27.62]   0/5         t  8.1e-08  1.3e-06
+
+  1% data, after 20 epoch(s) (final) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -6.40    [-7.07, -5.72]   0/5         t  1.2e-05  8.6e-05
+  rotation ramp 0.8 + head - CONTROL                            5   -9.61   [-10.02, -9.19]   0/5         t  3.5e-07  5.3e-06
+  ramp + head, no rotation - CONTROL                            5   -8.69    [-9.23, -8.15]   0/5         t  1.5e-06  1.7e-05
+  naive averaging - CONTROL                                     5  -11.21  [-12.06, -10.36]   0/5  Wilcoxon    0.062     0.12
+  ours - B + head (layers beyond the head)                      5   -4.10    [-4.91, -3.29]   0/5         t  0.00015  0.00065
+  B + head - B (the head alone)                                 5   -3.33    [-3.95, -2.71]   0/5         t  0.00012  0.00065
+  CONTROL - B + head (warm restart)                             5    2.29      [1.88, 2.71]   5/5  Wilcoxon    0.062     0.12
+  Parent B + stitched head - better fine-tuned parent           5   -5.06    [-5.98, -4.14]   0/5         t  0.00011  0.00065
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -2.77    [-3.77, -1.76]   0/5         t   0.0016   0.0047
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -9.16    [-9.88, -8.45]   0/5         t  3.8e-06  3.4e-05
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -12.37  [-13.08, -11.66]   0/5         t  1.1e-06  1.4e-05
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -11.46  [-12.23, -10.68]   0/5         t  2.1e-06  2.3e-05
+  naive averaging - better fine-tuned parent                    5  -13.98  [-14.61, -13.34]   0/5         t  4.3e-07  6.1e-06
+  MSOT pipeline (paper) - better fine-tuned parent              5   -6.77    [-7.42, -6.13]   0/5         t  8.2e-06  6.6e-05
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -21.84  [-22.51, -21.17]   0/5         t  9.1e-08  1.5e-06
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -15.44  [-16.55, -14.34]   0/5         t  2.7e-06  2.7e-05
+  naive averaging - ensemble (zero-shot)                        5  -26.65  [-27.33, -25.98]   0/5         t  4.1e-08  6.9e-07
+
+  1% data, mean over epochs 1-20 (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -7.11    [-7.58, -6.65]   0/5         t  1.9e-06  1.7e-05
+  rotation ramp 0.8 + head - CONTROL                            5  -10.51  [-10.81, -10.22]   0/5         t  6.5e-08  9.8e-07
+  ramp + head, no rotation - CONTROL                            5   -9.54   [-10.13, -8.95]   0/5         t  1.5e-06  1.6e-05
+  naive averaging - CONTROL                                     5  -12.07  [-12.71, -11.43]   0/5  Wilcoxon    0.062     0.12
+  ours - B + head (layers beyond the head)                      5   -4.58    [-5.33, -3.83]   0/5         t    7e-05  0.00044
+  B + head - B (the head alone)                                 5   -3.77    [-4.37, -3.16]   0/5         t  6.6e-05  0.00044
+  CONTROL - B + head (warm restart)                             5    2.53      [2.13, 2.94]   5/5         t  6.3e-05  0.00044
+  Parent B + stitched head - better fine-tuned parent           5   -5.83    [-6.80, -4.86]   0/5         t  7.6e-05  0.00044
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -3.29    [-4.05, -2.53]   0/5         t  0.00028  0.00083
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5  -10.41   [-11.04, -9.77]   0/5         t  1.4e-06  1.6e-05
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -13.81  [-14.39, -13.23]   0/5         t  3.2e-07  4.4e-06
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -12.83  [-13.62, -12.05]   0/5  Wilcoxon    0.062     0.12
+  naive averaging - better fine-tuned parent                    5  -15.37  [-16.01, -14.72]   0/5         t  3.1e-07  4.4e-06
+  MSOT pipeline (paper) - better fine-tuned parent              5   -7.17    [-7.75, -6.60]   0/5         t  4.1e-06  3.3e-05
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -22.79  [-23.41, -22.18]   0/5         t  5.4e-08  8.7e-07
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -15.68  [-16.57, -14.79]   0/5         t    1e-06  1.2e-05
+  naive averaging - ensemble (zero-shot)                        5  -27.75  [-28.46, -27.05]   0/5         t  4.3e-08  7.2e-07
+
+  1% data, final accuracy on Parent A's 100 classes only  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL                                                5   -4.16    [-5.40, -2.91]   0/5         t  0.00075   0.0015
+  naive averaging - CONTROL                                     5   -4.33    [-5.89, -2.77]   0/5         t   0.0015   0.0015
+  Parent A fine-tuned - CONTROL                                 5   27.65    [26.16, 29.14]   5/5         t  8.4e-07  2.5e-06
+
+--- 5% of the training images (5 pairs)
+  child                                            ep0     ep1     ep2     ep5    ep10    ep15    ep20  mean1-E  A half  B half
+  Parent B, fine-tuned                           19.79   18.55   18.63   18.95   21.37   22.61   22.73    21.05   14.46   31.00
+  Parent A, fine-tuned (6 layers)                22.52   21.12   21.28   21.14   21.47   22.49   22.59    21.80   39.32    5.85
+  Parent B + stitched head                       10.69   13.31   16.60   19.94   20.17   20.05   20.08    19.48   17.31   22.85
+  CONTROL: random ramp + stitched head           10.34   16.40   20.39   23.73   23.95   23.71   23.73    23.25   21.46   26.00
+  OURS: rotation + Bures ramp 0.65 + head         3.16    7.73   12.66   17.37   18.47   18.74   18.70    17.40   16.82   20.58
+  rotation + Bures ramp 0.8 + head                0.98    3.53    8.49   14.39   16.19   16.42   16.40    14.71   15.96   16.85
+  Bures ramp 0.65 + head, no rotation             1.80    4.44    8.65   15.08   17.44   17.60   17.68    15.69   16.52   18.83
+  naive averaging                                 0.80    2.80    5.29   10.15   13.77   14.98   15.16    12.37   18.01   12.31
+  MSOT pipeline (paper)                           8.76   13.06   15.89   17.05   19.71   21.59   21.81    19.34   13.04   30.58
+
+  5% data, after 1 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -8.67    [-8.95, -8.40]   0/5         t  1.1e-07  1.4e-06
+  rotation ramp 0.8 + head - CONTROL                            5  -12.87  [-13.18, -12.55]   0/5         t  3.7e-08  6.1e-07
+  ramp + head, no rotation - CONTROL                            5  -11.96  [-13.27, -10.66]   0/5         t  1.4e-05  9.9e-05
+  naive averaging - CONTROL                                     5  -13.60  [-14.03, -13.17]   0/5         t    1e-07  1.4e-06
+  ours - B + head (layers beyond the head)                      5   -5.58    [-6.51, -4.65]   0/5         t  7.6e-05  0.00038
+  B + head - B (the head alone)                                 5   -5.25    [-6.13, -4.37]   0/5         t  7.7e-05  0.00038
+  CONTROL - B + head (warm restart)                             5    3.09      [2.34, 3.85]   5/5         t  0.00034  0.00038
+  Parent B + stitched head - better fine-tuned parent           5   -7.81    [-9.12, -6.50]   0/5         t  7.8e-05  0.00038
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -4.72    [-5.64, -3.80]   0/5         t  0.00014  0.00038
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5  -13.39  [-14.20, -12.59]   0/5         t  1.3e-06    1e-05
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -17.59  [-18.41, -16.77]   0/5         t  4.7e-07  5.7e-06
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -16.68  [-17.60, -15.76]   0/5         t  9.3e-07  8.4e-06
+  naive averaging - better fine-tuned parent                    5  -18.32  [-19.25, -17.39]   0/5         t  6.6e-07  6.7e-06
+  MSOT pipeline (paper) - better fine-tuned parent              5   -8.06    [-9.12, -7.00]   0/5         t    3e-05  0.00018
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -24.88  [-25.61, -24.14]   0/5         t  7.6e-08  1.1e-06
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -16.20  [-17.01, -15.40]   0/5         t  6.1e-07  6.7e-06
+  naive averaging - ensemble (zero-shot)                        5  -29.80  [-30.53, -29.08]   0/5         t  3.6e-08  6.1e-07
+
+  5% data, after 5 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -6.36    [-6.98, -5.73]   0/5         t  9.5e-06  0.00011
+  rotation ramp 0.8 + head - CONTROL                            5   -9.34   [-10.06, -8.62]   0/5  Wilcoxon    0.062    0.062
+  ramp + head, no rotation - CONTROL                            5   -8.65    [-9.53, -7.76]   0/5         t  1.1e-05  0.00012
+  naive averaging - CONTROL                                     5  -13.58  [-14.29, -12.87]   0/5         t  7.6e-07  1.2e-05
+  ours - B + head (layers beyond the head)                      5   -2.56    [-3.20, -1.93]   0/5         t  0.00037   0.0018
+  B + head - B (the head alone)                                 5    0.99      [0.73, 1.25]   5/5         t  0.00045   0.0018
+  CONTROL - B + head (warm restart)                             5    3.79      [3.24, 4.35]   5/5         t  4.6e-05  0.00037
+  Parent B + stitched head - better fine-tuned parent           5   -1.21    [-1.66, -0.76]   0/5         t   0.0017   0.0035
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    2.59      [1.93, 3.24]   5/5         t  0.00039   0.0018
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -3.77    [-4.42, -3.13]   0/5         t  8.5e-05  0.00051
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -6.75    [-7.52, -5.98]   0/5         t  1.7e-05  0.00017
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -6.06    [-6.90, -5.22]   0/5         t  3.6e-05  0.00033
+  naive averaging - better fine-tuned parent                    5  -11.00  [-11.63, -10.37]   0/5         t  1.1e-06  1.5e-05
+  MSOT pipeline (paper) - better fine-tuned parent              5   -4.09    [-4.76, -3.42]   0/5         t    7e-05  0.00049
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -15.23  [-16.05, -14.42]   0/5         t  8.3e-07  1.2e-05
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -8.87    [-9.52, -8.23]   0/5         t  2.8e-06  3.6e-05
+  naive averaging - ensemble (zero-shot)                        5  -22.46  [-23.01, -21.90]   0/5         t  3.8e-08  6.4e-07
+
+  5% data, after 20 epoch(s) (final) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -5.03    [-5.52, -4.53]   0/5         t  9.2e-06   0.0001
+  rotation ramp 0.8 + head - CONTROL                            5   -7.33    [-7.54, -7.12]   0/5         t  6.9e-08  1.1e-06
+  ramp + head, no rotation - CONTROL                            5   -6.05    [-6.89, -5.22]   0/5         t  3.5e-05  0.00021
+  naive averaging - CONTROL                                     5   -8.57    [-9.19, -7.96]   0/5         t  2.7e-06  3.5e-05
+  ours - B + head (layers beyond the head)                      5   -1.38    [-1.91, -0.84]   0/5         t    0.002    0.008
+  B + head - B (the head alone)                                 5   -2.65    [-3.16, -2.14]   0/5         t  0.00013  0.00065
+  CONTROL - B + head (warm restart)                             5    3.65      [3.24, 4.06]   5/5         t  1.6e-05  0.00013
+  Parent B + stitched head - better fine-tuned parent           5   -2.84    [-3.14, -2.54]   0/5  Wilcoxon    0.062    0.062
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    0.81      [0.45, 1.18]   5/5         t   0.0035     0.01
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -4.21    [-4.66, -3.77]   0/5         t  1.3e-05  0.00013
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -6.51    [-6.87, -6.15]   0/5         t  9.5e-07  1.3e-05
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -5.24    [-5.90, -4.58]   0/5         t  2.5e-05  0.00017
+  naive averaging - better fine-tuned parent                    5   -7.76    [-8.18, -7.34]   0/5         t  8.6e-07  1.3e-05
+  MSOT pipeline (paper) - better fine-tuned parent              5   -1.10    [-1.76, -0.45]   0/5         t   0.0093    0.019
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -13.90  [-14.90, -12.90]   0/5         t  2.7e-06  3.5e-05
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -8.87    [-9.82, -7.93]   0/5         t  1.3e-05  0.00013
+  naive averaging - ensemble (zero-shot)                        5  -17.45  [-17.89, -17.00]   0/5         t  4.4e-08  7.5e-07
+
+  5% data, mean over epochs 1-20 (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -5.85    [-6.30, -5.39]   0/5         t  3.5e-06  4.6e-05
+  rotation ramp 0.8 + head - CONTROL                            5   -8.54    [-8.80, -8.28]   0/5         t  8.9e-08  1.4e-06
+  ramp + head, no rotation - CONTROL                            5   -7.55    [-8.30, -6.80]   0/5         t  9.7e-06   0.0001
+  naive averaging - CONTROL                                     5  -10.88  [-11.59, -10.17]   0/5         t  1.8e-06  2.6e-05
+  ours - B + head (layers beyond the head)                      5   -2.08    [-2.34, -1.82]   0/5  Wilcoxon    0.062     0.12
+  B + head - B (the head alone)                                 5   -1.57    [-1.91, -1.23]   0/5         t  0.00022   0.0013
+  CONTROL - B + head (warm restart)                             5    3.76      [3.45, 4.08]   5/5         t  5.1e-06  6.1e-05
+  Parent B + stitched head - better fine-tuned parent           5   -2.33    [-3.00, -1.65]   0/5         t  0.00066   0.0026
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    1.44      [0.70, 2.18]   5/5         t   0.0058    0.017
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -4.41    [-5.16, -3.65]   0/5         t  8.5e-05  0.00059
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -7.10    [-7.93, -6.28]   0/5         t  1.8e-05  0.00016
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -6.11    [-7.08, -5.15]   0/5         t  6.2e-05   0.0005
+  naive averaging - better fine-tuned parent                    5   -9.44    [-9.96, -8.92]   0/5         t  9.5e-07  1.4e-05
+  MSOT pipeline (paper) - better fine-tuned parent              5   -2.47    [-3.11, -1.82]   0/5         t  0.00044   0.0022
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -15.20  [-16.08, -14.33]   0/5  Wilcoxon    0.062     0.12
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -9.36   [-10.27, -8.44]   0/5         t  9.1e-06   0.0001
+  naive averaging - ensemble (zero-shot)                        5  -20.24  [-20.70, -19.77]   0/5         t  2.9e-08    5e-07
+
+  5% data, final accuracy on Parent A's 100 classes only  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL                                                5   -4.63    [-5.42, -3.85]   0/5         t  8.1e-05  8.1e-05
+  naive averaging - CONTROL                                     5   -3.45    [-3.88, -3.01]   0/5         t  2.5e-05    5e-05
+  Parent A fine-tuned - CONTROL                                 5   17.86    [16.75, 18.98]   5/5         t  1.5e-06  4.6e-06
+
+--- 10% of the training images (5 pairs)
+  child                                            ep0     ep1     ep2     ep5    ep10    ep15    ep20  mean1-E  A half  B half
+  Parent B, fine-tuned                           19.79   18.29   19.10   21.06   24.94   25.30   25.28    23.48   23.08   27.48
+  Parent A, fine-tuned (6 layers)                22.52   20.67   21.64   21.95   24.63   25.58   25.72    24.06   37.71   13.74
+  Parent B + stitched head                       10.69   14.76   19.53   22.92   22.65   22.62   22.53    22.05   20.97   24.09
+  CONTROL: random ramp + stitched head           10.34   18.56   23.37   27.06   27.49   27.08   27.05    26.51   25.95   28.15
+  OURS: rotation + Bures ramp 0.65 + head         3.16    9.69   16.25   21.50   22.66   22.68   22.70    21.38   21.75   23.64
+  rotation + Bures ramp 0.8 + head                0.98    5.19   12.51   18.64   20.81   20.90   20.94    19.10   20.88   21.00
+  Bures ramp 0.65 + head, no rotation             1.80    6.12   12.43   19.74   22.00   22.39   22.41    20.23   21.62   23.21
+  naive averaging                                 0.80    4.15    7.81   15.20   19.31   20.57   20.73    17.30   23.57   17.88
+  MSOT pipeline (paper)                           8.76   15.14   17.48   20.45   24.42   25.60   25.77    23.11   22.19   29.36
+
+  10% data, after 1 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -8.87    [-9.34, -8.39]   0/5         t  8.1e-07  1.1e-05
+  rotation ramp 0.8 + head - CONTROL                            5  -13.37  [-13.98, -12.76]   0/5         t  4.4e-07  6.1e-06
+  ramp + head, no rotation - CONTROL                            5  -12.44  [-13.34, -11.54]   0/5         t  2.8e-06  2.5e-05
+  naive averaging - CONTROL                                     5  -14.41  [-14.75, -14.07]   0/5         t  3.1e-08  5.3e-07
+  ours - B + head (layers beyond the head)                      5   -5.07    [-5.78, -4.36]   0/5         t  3.8e-05  0.00027
+  B + head - B (the head alone)                                 5   -3.53    [-4.12, -2.94]   0/5         t  7.6e-05  0.00033
+  CONTROL - B + head (warm restart)                             5    3.80      [3.22, 4.37]   5/5         t  5.2e-05  0.00031
+  Parent B + stitched head - better fine-tuned parent           5   -5.91    [-7.02, -4.79]   0/5         t  0.00012  0.00037
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5   -2.11    [-3.06, -1.16]   0/5         t   0.0035    0.007
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5  -10.98  [-11.63, -10.32]   0/5         t  1.3e-06  1.5e-05
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5  -15.48  [-16.01, -14.95]   0/5         t  1.4e-07  2.1e-06
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5  -14.55  [-15.79, -13.30]   0/5         t  5.4e-06  4.3e-05
+  naive averaging - better fine-tuned parent                    5  -16.52  [-17.53, -15.51]   0/5         t  1.4e-06  1.5e-05
+  MSOT pipeline (paper) - better fine-tuned parent              5   -5.53    [-6.41, -4.64]   0/5         t  6.6e-05  0.00033
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -22.91  [-23.32, -22.50]   0/5  Wilcoxon    0.062    0.062
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5  -14.05  [-14.90, -13.19]   0/5         t  1.4e-06  1.5e-05
+  naive averaging - ensemble (zero-shot)                        5  -28.45  [-29.39, -27.52]   0/5         t  1.2e-07  1.9e-06
+
+  10% data, after 5 epoch(s) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -5.56    [-6.28, -4.84]   0/5         t  2.8e-05  0.00034
+  rotation ramp 0.8 + head - CONTROL                            5   -8.42    [-9.06, -7.78]   0/5  Wilcoxon    0.062     0.12
+  ramp + head, no rotation - CONTROL                            5   -7.32    [-7.90, -6.73]   0/5         t  4.1e-06  6.2e-05
+  naive averaging - CONTROL                                     5  -11.87  [-12.79, -10.95]   0/5         t  3.6e-06  5.8e-05
+  ours - B + head (layers beyond the head)                      5   -1.42    [-2.31, -0.53]   0/5         t    0.012    0.047
+  B + head - B (the head alone)                                 5    1.86      [1.48, 2.24]   5/5         t  0.00017   0.0019
+  CONTROL - B + head (warm restart)                             5    4.14      [3.06, 5.22]   5/5         t  0.00044   0.0038
+  Parent B + stitched head - better fine-tuned parent           5    0.97      [0.60, 1.34]   5/5         t    0.002    0.014
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    5.11      [3.79, 6.43]   5/5         t  0.00042   0.0038
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -0.45     [-1.66, 0.76]   2/5         t     0.36     0.36
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -3.31    [-4.68, -1.95]   0/5         t   0.0025    0.015
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -2.21    [-3.49, -0.93]   0/5         t   0.0087    0.043
+  naive averaging - better fine-tuned parent                    5   -6.76    [-7.58, -5.94]   0/5         t  2.1e-05  0.00028
+  MSOT pipeline (paper) - better fine-tuned parent              5   -1.51    [-2.65, -0.36]   0/5         t    0.022    0.065
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -11.10   [-12.28, -9.92]   0/5         t  1.3e-05  0.00018
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -5.54    [-6.72, -4.37]   0/5         t   0.0002    0.002
+  naive averaging - ensemble (zero-shot)                        5  -17.41  [-18.24, -16.58]   0/5         t  5.2e-07  8.9e-06
+
+  10% data, after 20 epoch(s) (final) (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -4.35    [-4.92, -3.79]   0/5         t  2.8e-05  0.00031
+  rotation ramp 0.8 + head - CONTROL                            5   -6.11    [-6.58, -5.63]   0/5         t  3.7e-06    6e-05
+  ramp + head, no rotation - CONTROL                            5   -4.64    [-5.25, -4.03]   0/5         t  2.9e-05  0.00031
+  naive averaging - CONTROL                                     5   -6.32    [-6.45, -6.19]   0/5         t  1.8e-08    3e-07
+  ours - B + head (layers beyond the head)                      5    0.17     [-0.64, 0.98]   2/5  Wilcoxon        1        1
+  B + head - B (the head alone)                                 5   -2.75    [-3.50, -1.99]   0/5         t  0.00054   0.0022
+  CONTROL - B + head (warm restart)                             5    4.52      [3.86, 5.18]   5/5         t  4.5e-05  0.00036
+  Parent B + stitched head - better fine-tuned parent           5   -3.39    [-3.88, -2.90]   0/5         t  4.5e-05  0.00036
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    1.13      [0.51, 1.75]   5/5         t   0.0071    0.021
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -3.22    [-3.99, -2.45]   0/5         t  0.00031   0.0016
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -4.98    [-5.67, -4.28]   0/5         t  3.7e-05  0.00034
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -3.51    [-3.91, -3.11]   0/5         t  1.7e-05  0.00024
+  naive averaging - better fine-tuned parent                    5   -5.19    [-5.85, -4.53]   0/5         t  2.6e-05  0.00031
+  MSOT pipeline (paper) - better fine-tuned parent              5   -0.15     [-0.33, 0.04]   1/5         t    0.092     0.18
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5   -9.91   [-11.04, -8.77]   0/5         t  1.7e-05  0.00024
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -5.55    [-6.48, -4.62]   0/5         t  7.7e-05  0.00046
+  naive averaging - ensemble (zero-shot)                        5  -11.88  [-12.82, -10.93]   0/5         t  4.1e-06  6.1e-05
+
+  10% data, mean over epochs 1-20 (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL (do A's layers matter?)                        5   -5.12    [-5.66, -4.59]   0/5         t  1.2e-05  0.00013
+  rotation ramp 0.8 + head - CONTROL                            5   -7.40    [-7.82, -6.99]   0/5         t    1e-06  1.5e-05
+  ramp + head, no rotation - CONTROL                            5   -6.28    [-6.83, -5.73]   0/5         t  5.9e-06  7.7e-05
+  naive averaging - CONTROL                                     5   -9.20    [-9.53, -8.88]   0/5         t  1.5e-07  2.5e-06
+  ours - B + head (layers beyond the head)                      5   -0.67    [-1.20, -0.14]   1/5         t    0.025    0.025
+  B + head - B (the head alone)                                 5   -1.43    [-1.89, -0.98]   0/5         t  0.00096   0.0034
+  CONTROL - B + head (warm restart)                             5    4.46      [3.94, 4.98]   5/5         t  1.9e-05  0.00019
+  Parent B + stitched head - better fine-tuned parent           5   -2.15    [-2.66, -1.63]   0/5         t  0.00033    0.002
+  CONTROL: random ramp + stitched head - better fine-tuned parent  5    2.31      [1.61, 3.02]   5/5         t  0.00081   0.0034
+  OURS: rotation + Bures ramp 0.65 + head - better fine-tuned parent  5   -2.81    [-3.63, -1.99]   0/5         t  0.00069   0.0034
+  rotation + Bures ramp 0.8 + head - better fine-tuned parent   5   -5.09    [-5.80, -4.38]   0/5         t  3.8e-05  0.00034
+  Bures ramp 0.65 + head, no rotation - better fine-tuned parent  5   -3.96    [-4.70, -3.23]   0/5         t  0.00012  0.00081
+  naive averaging - better fine-tuned parent                    5   -6.89    [-7.40, -6.38]   0/5         t    3e-06  4.1e-05
+  MSOT pipeline (paper) - better fine-tuned parent              5   -1.09    [-1.60, -0.58]   0/5         t   0.0041   0.0083
+  OURS: rotation + Bures ramp 0.65 + head - ensemble (zero-shot)  5  -11.22  [-12.24, -10.20]   0/5         t  6.9e-06  8.3e-05
+  CONTROL: random ramp + stitched head - ensemble (zero-shot)   5   -6.10    [-6.99, -5.20]   0/5         t  4.6e-05  0.00037
+  naive averaging - ensemble (zero-shot)                        5  -15.30  [-15.99, -14.62]   0/5         t    4e-07  6.4e-06
+
+  10% data, final accuracy on Parent A's 100 classes only  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - CONTROL                                                5   -4.20    [-4.99, -3.41]   0/5         t  0.00012  0.00025
+  naive averaging - CONTROL                                     5   -2.38    [-2.97, -1.79]   0/5         t  0.00035  0.00035
+  Parent A fine-tuned - CONTROL                                 5   11.76    [10.40, 13.12]   5/5         t  1.8e-05  5.3e-05

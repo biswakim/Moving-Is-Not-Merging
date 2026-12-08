@@ -1,0 +1,10 @@
+torch>=2.1
+torchvision>=0.16
+numpy
+scipy
+pot>=0.9
+pandas
+matplotlib
+nbformat
+datasets            # CIFAR-100 and Tiny-ImageNet downloads (experiments 01-05)
+transformers        # BERT miniatures (experiment 04)

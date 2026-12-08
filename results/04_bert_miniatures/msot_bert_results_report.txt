@@ -1,0 +1,116 @@
+============================================================================================
+MSOT on pretrained BERT -- 12 parent pairs, data: Salesforce/wikitext:wikitext-103-raw-v1:test
+============================================================================================
+Tier 0 -- Propositions 1-2 on real pretrained weights (max over pairs)
+  row_perm_rel_err                         max 1.60e-15   min 4.21e-16
+  feature_Q_two_sided_rel_err              max 2.78e-15   min 8.65e-16
+  feature_Q_one_sided_rel_change           max 3.39e-01   min 8.54e-02
+  sinkhorn_mix_rel_change                  max 2.87e-01   min 1.77e-01
+  hung_vs_none_bures_matrices_maxdiff      max 1.78e-15   min 3.78e-16
+  hung_vs_none_open_channels_maxdiff       max 1.01e+00   min 4.54e-01
+  hung_vs_none_euclid_matrices_maxdiff     max 1.82e+00   min 4.37e-01
+  expected: first two and the Bures hung-vs-none row ~1e-15; the others clearly non-zero
+
+Parents (masked-token accuracy)
+  H128_L2vsL10     A=0.2807  B=0.4142  (4.4M / 6.0M params)
+  H128_L4vsL6      A=0.3342  B=0.3905  (4.8M / 5.2M params)
+  H128_L8vsL12     A=0.3990  B=0.4200  (5.6M / 6.4M params)
+  H256_L2vsL10     A=0.3997  B=0.4925  (9.6M / 15.9M params)
+  H256_L4vsL6      A=0.4460  B=0.4669  (11.2M / 12.8M params)
+  H256_L8vsL12     A=0.4828  B=0.5010  (14.4M / 17.5M params)
+  H512_L2vsL10     A=0.4699  B=0.5643  (22.5M / 47.7M params)
+  H512_L4vsL6      A=0.5174  B=0.5375  (28.8M / 35.1M params)
+  H512_L8vsL12     A=0.5588  B=0.5781  (41.4M / 54.0M params)
+  H768_L2vsL10     A=0.5072  B=0.6088  (38.6M / 95.3M params)
+  H768_L4vsL6      A=0.5601  B=0.5830  (52.8M / 67.0M params)
+  H768_L8vsL12     A=0.5973  B=0.6179  (81.2M / 109.5M params)
+
+Retention = child accuracy / better parent's accuracy (%); mean +- sd over pairs
+method                          n         retention       acc   agree_B   disp_B
+parent_A                       12      89.47 +- 9.24    0.4628       nan      nan
+parent_B                       12     100.00 +- 0.00    0.5145       nan      nan
+naive                          12       3.64 +- 3.83    0.0182     0.023    0.673
+fac_bures_sinkhorn             12       4.65 +- 3.11    0.0244     0.030    0.311
+fac_bures_hungarian            12       3.61 +- 3.08    0.0194     0.024    0.296
+fac_bures_none                 12       3.57 +- 3.59    0.0189     0.024    0.296
+fac_euclidean_sinkhorn         12       3.09 +- 5.03    0.0133     0.020    0.537
+fac_euclidean_hungarian        12       3.44 +- 4.55    0.0158     0.022    0.622
+fac_euclidean_none             12       2.18 +- 3.16    0.0100     0.014    0.635
+fac_identity_pad_sinkhorn      12       3.82 +- 3.35    0.0199     0.025    0.322
+fac_identity_pad_hungarian     12       3.00 +- 3.10    0.0157     0.019    0.312
+fac_identity_pad_none          12       3.69 +- 3.46    0.0193     0.024    0.312
+resal_bures_none               12       6.30 +- 4.59    0.0311       nan      nan
+resal_bures_hungarian          12       6.63 +- 6.42    0.0315       nan      nan
+resal_euclidean_none           12       3.87 +- 4.40    0.0178       nan      nan
+resal_euclidean_hungarian      12       2.54 +- 2.70    0.0119       nan      nan
+tsweep_bures_t0.10             12      92.86 +- 5.65    0.4805       nan      nan
+tsweep_bures_t0.25             12      42.34 +-15.56    0.2221       nan      nan
+abl_bures_matonly              12      10.96 +- 5.58    0.0544       nan      nan
+tsweep_euclidean_t0.10         12      86.74 +- 7.30    0.4500       nan      nan
+tsweep_euclidean_t0.25         12      18.17 +-10.81    0.0910       nan      nan
+abl_euclidean_matonly          12       4.54 +- 4.37    0.0225       nan      nan
+macro_proportional             12       4.56 +- 3.41    0.0232     0.030    0.307
+macro_fgw_a0                   12       5.09 +- 3.31    0.0260     0.033    0.289
+macro_fgw_a1                   12       4.45 +- 3.44    0.0230     0.030    0.287
+fac_euclid_matched_sinkhorn    12      10.12 +- 9.15    0.0514     0.064    0.312
+fac_euclid_matched_hungarian   12       6.72 +- 7.73    0.0352     0.043    0.297
+fac_euclid_matched_none        12       7.41 +- 6.29    0.0384     0.047    0.296
+
+Factorial grid (retention %, mean +- sd over pairs)
+                          sinkhorn         hungarian              none
+bures                 4.65 +- 3.11      3.61 +- 3.08      3.57 +- 3.59
+euclidean             3.09 +- 5.03      3.44 +- 4.55      2.18 +- 3.16
+identity_pad          3.82 +- 3.35      3.00 +- 3.10      3.69 +- 3.46
+euclid_matched       10.12 +- 9.15      6.72 +- 7.73      7.41 +- 6.29
+
+Step-size sweep (retention %; t = weight on Parent A in the micro step, paper t=0.5)
+                t=0.10    t=0.25    t=0.50
+bures            92.86     42.34      3.57
+euclidean        86.74     18.17      2.18
+Residual-stream match: corr of matched coordinates 0.204 (identity order 0.003); permuted-A prediction agreement 0.9986 (should be 1)
+
+Paired comparisons on retention (pts of better-parent accuracy); unit = parent pair
+
+  Interpolation rule  (Holm within family)
+  comparison                                                  n    diff            95% CI     dz     test         p    p_holm
+  Bures - Euclidean (pooled over arms)                       12    1.04     [-1.84, 3.92]   0.23        t      0.44         1
+  Bures - Euclidean (sinkhorn)                               12    1.56     [-2.53, 5.65]   0.24        t      0.42         1
+  Bures - Euclidean (hungarian)                              12    0.17     [-3.19, 3.54]   0.03 Wilcoxon      0.38         1
+  Bures - Euclidean (none)                                   12    1.39     [-0.85, 3.62]   0.39 Wilcoxon      0.62         1
+
+  Controls and baselines  (Holm within family)
+  comparison                                                  n    diff            95% CI     dz     test         p    p_holm
+  Bures - matched-displacement Euclidean                     12   -4.14    [-8.07, -0.21]  -0.67        t     0.041     0.081
+  full pipeline - naive averaging                            12    1.01     [-1.67, 3.69]   0.24        t      0.42      0.42
+  full pipeline - Parent B alone                             12  -95.35  [-97.33, -93.37] -30.64 Wilcoxon   0.00049     0.002
+  full pipeline - better parent                              12  -95.35  [-97.33, -93.37] -30.64 Wilcoxon   0.00049     0.002
+
+  Alignment mechanism  (Holm within family)
+  comparison                                                  n    diff            95% CI     dz     test         p    p_holm
+  bures: sinkhorn - none                                     12    1.08     [-1.53, 3.68]   0.26 Wilcoxon      0.34         1
+  bures: hungarian - none                                    12    0.04     [-1.50, 1.58]   0.02        t      0.95         1
+  euclidean: sinkhorn - none                                 12    0.91     [-1.07, 2.88]   0.29 Wilcoxon      0.13      0.69
+  euclidean: hungarian - none                                12    1.26     [-0.88, 3.39]   0.37 Wilcoxon      0.24      0.96
+  identity_pad: sinkhorn - none                              12    0.13     [-2.30, 2.55]   0.03        t      0.91         1
+  identity_pad: hungarian - none                             12   -0.70     [-1.59, 0.20]  -0.49        t      0.12      0.69
+
+  Macro scale  (Holm within family)
+  comparison                                                  n    diff            95% CI     dz     test         p    p_holm
+  FGW(alpha=0.4) - proportional   [Bures, no alignment]      12   -0.99     [-3.22, 1.23]  -0.28 Wilcoxon      0.97         1
+  FGW(alpha=0.4) - alpha=0   [Bures, no alignment]           12   -1.52     [-3.58, 0.54]  -0.47 Wilcoxon      0.42         1
+  FGW(alpha=0.4) - alpha=1   [Bures, no alignment]           12   -0.88     [-2.11, 0.35]  -0.46 Wilcoxon      0.34         1
+  full pipeline - reduced (proportional+Bures, no alignment) 12    0.08     [-2.81, 2.98]   0.02        t      0.95         1
+
+  Diagnostics  (Holm within family)
+  comparison                                                  n    diff            95% CI     dz     test         p    p_holm
+  Bures/none: residual-aligned - not                         12    2.73     [-0.36, 5.82]   0.56        t     0.078      0.16
+  Euclidean/Hungarian: residual-aligned - not                12   -0.90     [-3.33, 1.53]  -0.24        t      0.43      0.43
+  residual-aligned: Bures/none - Euclidean/Hungarian         12    3.76      [0.86, 6.67]   0.82        t     0.016     0.047
+  Bures/none: keep B's LN+biases - not                       12    7.39     [2.77, 12.00]   1.02        t    0.0048     0.019
+
+By width (retention %, mean over the 3 depth pairs)
+    H           bures       euclidean    identity_pad  euclid_matched           naive
+  128            3.76            7.17            3.68            6.25            3.80
+  256            2.43            3.05            2.26           10.20            3.87
+  512            4.93            0.37            3.89           12.14            6.44
+  768            4.66            1.02            4.18            3.75            0.44

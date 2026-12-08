@@ -1,0 +1,64 @@
+====================================================================================================
+MSOT on pretrained teacher (12L) / distilled student (6L) pairs -- zero-shot, WikiText-103 test
+====================================================================================================
+pair           task   params A/B   acc A   acc B
+bert-uncased    mlm     67/110     46.08   57.62
+bert-cased      mlm     66/108     38.66   57.81
+mbert           mlm    135/178     39.78   59.75
+roberta         mlm     82/125     44.20   58.16
+gpt2            clm     82/124     26.91   30.72
+
+Invariance on real weights (max over pairs): row perm 7.4e-15, two-sided rotation 5.4e-15, hung-vs-none Bures matrices 1.6e-14; one-sided rotation changes 18.3%-43.6%
+
+Retention (% of the better parent) per pair; last columns mean, displacement, agreement with B
+child                          bert-uncas bert-cased      mbert    roberta       gpt2     mean    disp  agreeB
+naive                                22.3       26.3        4.8        7.3       32.1     18.6   0.534   0.124
+fac_bures_sinkhorn                   26.4       41.9       26.6       16.6        0.6     22.4   0.259   0.154
+fac_bures_hungarian                  77.8       67.9       41.0       11.7        2.4     40.2   0.196   0.290
+fac_bures_none                       77.0       73.1       54.8       17.7        8.9     46.3   0.193   0.337
+fac_euclidean_sinkhorn                0.5        4.7        8.1        0.0        0.1      2.7   0.496   0.021
+fac_euclidean_hungarian              17.5       14.0        5.5       11.1        3.6     10.3   0.521   0.078
+fac_euclidean_none                    7.5        7.1        2.5       10.9        3.9      6.4   0.547   0.048
+fac_identity_pad_sinkhorn            16.8        6.8       24.4        9.9        0.1     11.6   0.266   0.082
+fac_identity_pad_hungarian           70.3       23.6       23.6        5.0        3.5     25.2   0.213   0.184
+fac_identity_pad_none                68.1       33.3       34.6       10.4        4.2     30.1   0.213   0.215
+fac_euclid_matched_sinkhorn          24.8       45.1       11.9        8.0        0.3     18.0   0.260   0.124
+fac_euclid_matched_hungarian         73.6       72.6       32.3       54.3        4.1     47.4   0.205   0.334
+fac_euclid_matched_none              65.7       72.1       45.1       50.0        2.8     47.2   0.206   0.333
+tsweep_bures_t0.10                   99.6       99.5       99.3       99.8       89.5     97.6   0.039   0.869
+tsweep_bures_t0.25                   97.0       96.3       95.2       90.4        9.9     77.8   0.096   0.640
+tsweep_euclidean_t0.10               94.7       96.1       95.0       94.5       83.7     92.8   0.109   0.738
+tsweep_euclidean_t0.25               48.3       62.0       47.1       46.3        1.0     40.9   0.274   0.284
+tsweep_euclid_matched_t0.10          99.2       99.6       99.1      100.2       91.0     97.8   0.041   0.864
+tsweep_euclid_matched_t0.25          95.1       95.7       94.0       93.9        3.3     76.4   0.103   0.630
+macro_proportional                   78.1       70.8       63.2       23.6       23.1     51.8   0.183   0.376
+macro_prop_split                     84.9       81.5       76.7       51.4       40.1     66.9   0.157   0.490
+
+Paired comparisons on retention points (n=5 pairs)
+
+  Interpolation rule and step length  (Holm within family)
+  comparison                                        diff            95% CI   wins     test        p   p_holm
+  Bures - Euclidean, t=1/2 (pooled arms)           29.83    [-0.00, 59.66]   5/5         t     0.05      0.2
+  Bures - Euclidean, same t=0.10                    4.76      [3.65, 5.87]   5/5         t  0.00029   0.0017
+  Bures - Euclidean, same t=0.25                   36.81    [16.20, 57.42]   5/5         t   0.0077    0.039
+  Bures - matched Euclidean, t=1/2 (pooled)        -1.21   [-16.93, 14.51]   3/5         t     0.84        1
+  Bures - matched Euclidean, t=0.25                 1.37     [-3.14, 5.88]   4/5         t     0.45        1
+  Bures - matched Euclidean, t=0.10                -0.26     [-1.25, 0.74]   2/5         t     0.51        1
+
+  Alignment  (Holm within family)
+  comparison                                        diff            95% CI   wins     test        p   p_holm
+  bures: sinkhorn - none                          -23.84    [-48.28, 0.60]   0/5         t    0.054     0.32
+  bures: hungarian - none                          -6.12    [-12.57, 0.33]   1/5         t    0.058     0.32
+  euclidean: sinkhorn - none                       -3.70    [-11.31, 3.91]   1/5         t     0.25     0.46
+  euclidean: hungarian - none                       3.96     [-1.50, 9.42]   4/5         t     0.11     0.46
+  identity_pad: sinkhorn - none                   -18.52    [-44.36, 7.32]   0/5         t     0.12     0.46
+  identity_pad: hungarian - none                   -4.92    [-11.95, 2.12]   1/5         t     0.12     0.46
+
+  Baselines and depth plans  (Holm within family)
+  comparison                                        diff            95% CI   wins     test        p   p_holm
+  full pipeline - naive averaging                   3.87   [-22.03, 29.77]   4/5         t      0.7      0.7
+  full pipeline - teacher (Parent B)              -77.55  [-96.40, -58.71]   0/5         t  0.00033   0.0013
+  FGW - proportional (Bures, none)                 -5.48    [-13.44, 2.47]   1/5         t     0.13     0.26
+  proportional+split - proportional                15.17     [5.23, 25.10]   5/5         t    0.013     0.04
+
+  displacement ratio Bures/Euclidean at t=1/2: 0.35

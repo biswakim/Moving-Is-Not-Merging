@@ -1,0 +1,316 @@
+
+=== cifar100, shared initialisation  (n=5 pairs)
+  better parent 51.90%   ensemble 54.64%   residual alignment score identity/rot/perm 0.57/0.45/0.57   rotated-A acc 47.94 (A 50.35)
+  child                                          acc    ret%    disp  agree_B
+  naive averaging                               2.58     5.0   0.617    0.026
+  paper pipeline (FGW, Bures, Sinkhorn)        19.17    36.9   0.340    0.209
+  Bures                                        20.63    39.8   0.298    0.224
+  Bures t=1/4                                  46.79    90.2   0.149    0.587
+  matched Euclidean                            20.64    39.8   0.305    0.227
+  Euclidean + Hungarian                         3.31     6.4   0.555    0.035
+  rot + Bures                                  20.32    39.2   0.294    0.224
+  perm + Bures                                 20.86    40.2   0.298    0.226
+  rot + matched Euclidean                      22.02    42.4   0.302    0.243
+  rot + Euclidean + Hungarian                   5.89    11.3   0.557    0.060
+  Gaussian barycenter                           2.06     4.0   0.772    0.022
+  rot + Gaussian barycenter                     3.32     6.4   0.781    0.036
+  perm + Gaussian barycenter                    1.93     3.7   0.772    0.020
+  rot + Gaussian barycenter t=1/4              16.78    32.3   0.580    0.183
+  Bures + repair (to B)                        27.08    52.2   0.299    0.298
+  rot + Bures + repair                         23.66    45.6   0.297    0.263
+  rot + Gaussian barycenter + repair            3.87     7.4   0.782    0.040
+  Bures, curvature-allocated                   29.84    57.5   0.298    0.339
+  rot + Bures curv. + repair                   27.95    53.8   0.297    0.314
+
+  cifar100/same: components (retention points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rotation, under Bures                                         5   -0.59     [-5.86, 4.67]   3/5         t     0.77        1
+  permutation, under Bures                                      5    0.43     [-0.33, 1.19]   3/5         t     0.19     0.58
+  rotation, under Euclidean + Hungarian                         5    4.98      [4.22, 5.74]   5/5         t  5.4e-05  0.00049
+  Bures - matched Euclidean (equal displacement), no rotation   5    0.00     [-4.81, 4.81]   1/5  Wilcoxon     0.62        1
+  Bures - matched Euclidean (equal displacement), rotated       5   -3.27     [-7.06, 0.51]   1/5         t    0.074     0.34
+  Gaussian barycenter - Bures, no rotation                      5  -35.79  [-38.59, -32.99]   0/5         t  3.8e-06  4.1e-05
+  rotation, under Gaussian barycenter                           5    2.43      [1.44, 3.42]   5/5         t   0.0025    0.017
+  Gaussian barycenter - Bures, rotated                          5  -32.77  [-36.37, -29.17]   0/5         t  1.5e-05  0.00015
+  repair, under Bures                                           5   12.43     [9.48, 15.37]   5/5         t   0.0003   0.0024
+  repair, under rotated Gaussian barycenter                     5    1.06     [-0.12, 2.23]   4/5         t    0.067     0.34
+  curvature allocation (same displacement)                      5   17.75     [8.36, 27.15]   5/5         t   0.0063    0.038
+
+  cifar100/same: each new child minus the paper pipeline  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - paper pipeline                                  5    2.24    [-6.57, 11.05]   3/5         t     0.52     0.52
+  perm + Bures - paper pipeline                                 5    3.26     [-1.12, 7.64]   4/5         t     0.11     0.26
+  rot + matched Euclidean - paper pipeline                      5    5.51    [-1.23, 12.25]   4/5         t    0.086     0.26
+  rot + Euclidean + Hungarian - paper pipeline                  5  -25.58  [-31.75, -19.41]   0/5         t  0.00033   0.0023
+  Gaussian barycenter - paper pipeline                          5  -32.96  [-39.03, -26.88]   0/5         t  0.00011   0.0012
+  rot + Gaussian barycenter - paper pipeline                    5  -30.53  [-36.54, -24.52]   0/5         t  0.00015   0.0013
+  perm + Gaussian barycenter - paper pipeline                   5  -33.20  [-39.39, -27.00]   0/5         t  0.00012   0.0012
+  rot + Gaussian barycenter t=1/4 - paper pipeline              5   -4.59    [-8.83, -0.36]   0/5         t    0.039      0.2
+  rot + Bures + repair - paper pipeline                         5    8.66     [1.66, 15.65]   5/5         t    0.026     0.16
+  rot + Gaussian barycenter + repair - paper pipeline           5  -29.47  [-35.81, -23.14]   0/5         t  0.00021   0.0017
+  rot + Bures curv. + repair - paper pipeline                   5   16.89    [11.18, 22.61]   5/5  Wilcoxon    0.062     0.25
+
+  cifar100/same: each new child minus naive averaging  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - naive                                           5   34.20    [30.46, 37.95]   5/5         t  1.4e-05  0.00014
+  perm + Bures - naive                                          5   35.22    [31.25, 39.20]   5/5         t  1.6e-05  0.00014
+  rot + matched Euclidean - naive                               5   37.47    [35.84, 39.11]   5/5         t  3.7e-07    4e-06
+  rot + Euclidean + Hungarian - naive                           5    6.39      [4.28, 8.49]   5/5         t   0.0011   0.0054
+  Gaussian barycenter - naive                                   5   -0.99     [-3.10, 1.11]   1/5         t     0.26     0.41
+  rot + Gaussian barycenter - naive                             5    1.43      [0.06, 2.80]   5/5         t    0.044     0.18
+  perm + Gaussian barycenter - naive                            5   -1.23     [-3.48, 1.02]   1/5         t      0.2     0.41
+  rot + Gaussian barycenter t=1/4 - naive                       5   27.37    [23.79, 30.95]   5/5         t  2.9e-05  0.00018
+  rot + Bures + repair - naive                                  5   40.62    [36.18, 45.06]   5/5         t  1.4e-05  0.00014
+  rot + Gaussian barycenter + repair - naive                    5    2.49      [0.76, 4.22]   5/5  Wilcoxon    0.062     0.19
+  rot + Bures curv. + repair - naive                            5   48.86    [42.63, 55.09]   5/5         t  2.6e-05  0.00018
+
+  cifar100/same: does any child beat the better parent? (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - better parent (acc)                             5  -31.58  [-33.24, -29.92]   0/5         t  7.8e-07  3.1e-06
+  perm + Bures - better parent (acc)                            5  -31.04  [-32.77, -29.32]   0/5         t  9.6e-07  3.1e-06
+  rot + matched Euclidean - better parent (acc)                 5  -29.88  [-30.61, -29.15]   0/5         t  3.6e-08  2.2e-07
+  rot + Euclidean + Hungarian - better parent (acc)             5  -46.01  [-46.70, -45.33]   0/5         t  4.9e-09  3.9e-08
+  Gaussian barycenter - better parent (acc)                     5  -49.84  [-50.54, -49.15]   0/5         t  3.9e-09  3.9e-08
+  rot + Gaussian barycenter - better parent (acc)               5  -48.58  [-48.93, -48.23]   0/5         t  2.6e-10  2.9e-09
+  perm + Gaussian barycenter - better parent (acc)              5  -49.97  [-50.77, -49.17]   0/5         t  6.6e-09  4.6e-08
+  rot + Gaussian barycenter t=1/4 - better parent (acc)         5  -35.12  [-36.69, -33.55]   0/5         t  4.1e-07    2e-06
+  rot + Bures + repair - better parent (acc)                    5  -28.24  [-30.41, -26.07]   0/5         t  3.5e-06    7e-06
+  rot + Gaussian barycenter + repair - better parent (acc)      5  -48.04  [-48.72, -47.35]   0/5         t  4.2e-09  3.9e-08
+  rot + Bures curv. + repair - better parent (acc)              5  -23.95  [-27.38, -20.53]   0/5         t  4.1e-05  4.1e-05
+
+=== cifar100, independent initialisation  (n=5 pairs)
+  better parent 51.85%   ensemble 54.83%   residual alignment score identity/rot/perm -0.01/0.34/0.20   rotated-A acc 47.69 (A 50.35)
+  child                                          acc    ret%    disp  agree_B
+  naive averaging                               1.66     3.2   0.630    0.016
+  paper pipeline (FGW, Bures, Sinkhorn)        18.71    36.1   0.361    0.203
+  Bures                                        16.21    31.2   0.320    0.173
+  Bures t=1/4                                  44.11    85.1   0.160    0.538
+  matched Euclidean                            21.18    40.8   0.325    0.233
+  Euclidean + Hungarian                         3.10     6.0   0.572    0.033
+  rot + Bures                                  17.55    33.8   0.299    0.191
+  perm + Bures                                 17.45    33.6   0.316    0.187
+  rot + matched Euclidean                      19.96    38.5   0.306    0.215
+  rot + Euclidean + Hungarian                   4.94     9.5   0.561    0.051
+  Gaussian barycenter                           4.55     8.8   0.782    0.047
+  rot + Gaussian barycenter                     3.25     6.3   0.783    0.033
+  perm + Gaussian barycenter                    3.40     6.6   0.787    0.037
+  rot + Gaussian barycenter t=1/4              17.46    33.7   0.582    0.191
+  Bures + repair (to B)                        17.05    32.9   0.322    0.187
+  rot + Bures + repair                         21.51    41.5   0.302    0.235
+  rot + Gaussian barycenter + repair            3.48     6.7   0.784    0.036
+  Bures, curvature-allocated                   28.39    54.8   0.320    0.321
+  rot + Bures curv. + repair                   28.03    54.1   0.302    0.311
+
+  cifar100/cross: components (retention points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rotation, under Bures                                         5    2.59     [-1.76, 6.95]   4/5         t     0.17     0.69
+  permutation, under Bures                                      5    2.39     [-2.79, 7.57]   4/5         t     0.27     0.81
+  rotation, under Euclidean + Hungarian                         5    3.54      [1.65, 5.42]   5/5         t   0.0065    0.052
+  Bures - matched Euclidean (equal displacement), no rotation   5   -9.60   [-15.83, -3.38]   0/5         t    0.013     0.09
+  Bures - matched Euclidean (equal displacement), rotated       5   -4.66     [-9.74, 0.43]   0/5         t    0.064     0.32
+  Gaussian barycenter - Bures, no rotation                      5  -22.47  [-29.15, -15.79]   0/5         t  0.00073   0.0066
+  rotation, under Gaussian barycenter                           5   -2.51    [-4.61, -0.41]   1/5         t    0.029     0.18
+  Gaussian barycenter - Bures, rotated                          5  -27.57  [-30.84, -24.30]   0/5         t    2e-05  0.00022
+  repair, under Bures                                           5    1.61     [-4.13, 7.35]   3/5         t     0.48     0.96
+  repair, under rotated Gaussian barycenter                     5    0.46     [-1.88, 2.79]   3/5         t     0.62     0.96
+  curvature allocation (same displacement)                      5   23.50    [17.20, 29.81]   5/5         t  0.00049   0.0049
+
+  cifar100/cross: each new child minus the paper pipeline  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - paper pipeline                                  5   -2.24     [-8.06, 3.58]   1/5         t     0.35     0.76
+  perm + Bures - paper pipeline                                 5   -2.44     [-6.74, 1.86]   2/5         t     0.19     0.76
+  rot + matched Euclidean - paper pipeline                      5    2.42     [-2.05, 6.88]   4/5         t     0.21     0.76
+  rot + Euclidean + Hungarian - paper pipeline                  5  -26.57  [-31.54, -21.59]   0/5         t  0.00012   0.0012
+  Gaussian barycenter - paper pipeline                          5  -27.30  [-33.26, -21.35]   0/5         t  0.00022   0.0015
+  rot + Gaussian barycenter - paper pipeline                    5  -29.81  [-35.03, -24.59]   0/5         t  9.2e-05    0.001
+  perm + Gaussian barycenter - paper pipeline                   5  -29.52  [-35.38, -23.67]   0/5         t  0.00015   0.0012
+  rot + Gaussian barycenter t=1/4 - paper pipeline              5   -2.43     [-7.71, 2.86]   2/5         t     0.27     0.76
+  rot + Bures + repair - paper pipeline                         5    5.41    [-2.23, 13.06]   5/5  Wilcoxon    0.062     0.31
+  rot + Gaussian barycenter + repair - paper pipeline           5  -29.35  [-35.04, -23.66]   0/5         t  0.00014   0.0012
+  rot + Bures curv. + repair - paper pipeline                   5   17.99     [9.78, 26.20]   5/5         t   0.0037    0.022
+
+  cifar100/cross: each new child minus naive averaging  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - naive                                           5   30.65    [27.29, 34.00]   5/5         t  1.4e-05  0.00013
+  perm + Bures - naive                                          5   30.44    [28.47, 32.41]   5/5         t  1.8e-06  1.9e-05
+  rot + matched Euclidean - naive                               5   35.30    [32.94, 37.67]   5/5         t    2e-06    2e-05
+  rot + Euclidean + Hungarian - naive                           5    6.32      [4.72, 7.92]   5/5  Wilcoxon    0.062    0.062
+  Gaussian barycenter - naive                                   5    5.58      [3.41, 7.76]   5/5         t   0.0021     0.01
+  rot + Gaussian barycenter - naive                             5    3.07      [1.58, 4.57]   5/5         t   0.0046    0.019
+  perm + Gaussian barycenter - naive                            5    3.36      [1.20, 5.52]   5/5         t    0.012    0.034
+  rot + Gaussian barycenter t=1/4 - naive                       5   30.46    [27.05, 33.87]   5/5         t  1.6e-05  0.00013
+  rot + Bures + repair - naive                                  5   38.30    [32.91, 43.68]   5/5         t  3.9e-05  0.00023
+  rot + Gaussian barycenter + repair - naive                    5    3.53      [1.33, 5.73]   5/5         t    0.011    0.034
+  rot + Bures curv. + repair - naive                            5   50.87    [44.53, 57.22]   5/5         t  2.4e-05  0.00017
+
+  cifar100/cross: does any child beat the better parent? (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - better parent (acc)                             5  -34.30  [-36.27, -32.33]   0/5         t  1.1e-06  4.4e-06
+  perm + Bures - better parent (acc)                            5  -34.40  [-35.24, -33.57]   0/5         t  3.5e-08  3.5e-07
+  rot + matched Euclidean - better parent (acc)                 5  -31.89  [-32.81, -30.98]   0/5         t  6.8e-08  4.5e-07
+  rot + Euclidean + Hungarian - better parent (acc)             5  -46.91  [-47.66, -46.17]   0/5         t  6.3e-09    7e-08
+  Gaussian barycenter - better parent (acc)                     5  -47.30  [-48.65, -45.96]   0/5         t  6.6e-08  4.5e-07
+  rot + Gaussian barycenter - better parent (acc)               5  -48.60  [-49.80, -47.40]   0/5         t  3.7e-08  3.5e-07
+  perm + Gaussian barycenter - better parent (acc)              5  -48.45  [-49.82, -47.08]   0/5         t  6.4e-08  4.5e-07
+  rot + Gaussian barycenter t=1/4 - better parent (acc)         5  -34.39  [-36.41, -32.38]   0/5         t  1.2e-06  4.4e-06
+  rot + Bures + repair - better parent (acc)                    5  -30.34  [-33.19, -27.48]   0/5         t  7.8e-06  1.6e-05
+  rot + Gaussian barycenter + repair - better parent (acc)      5  -48.37  [-49.61, -47.13]   0/5         t  4.4e-08  3.5e-07
+  rot + Bures curv. + repair - better parent (acc)              5  -23.82  [-26.77, -20.87]   0/5         t  2.4e-05  2.4e-05
+
+=== tin, shared initialisation  (n=5 pairs)
+  better parent 40.14%   ensemble 42.46%   residual alignment score identity/rot/perm 0.54/0.71/0.49   rotated-A acc 34.62 (A 40.14)
+  child                                          acc    ret%    disp  agree_B
+  naive averaging                               0.95     2.4   0.618    0.009
+  paper pipeline (FGW, Bures, Sinkhorn)         5.73    14.3   0.378    0.062
+  Bures                                         8.65    21.6   0.340    0.093
+  Bures t=1/4                                  30.48    76.0   0.170    0.402
+  matched Euclidean                             8.48    21.2   0.347    0.091
+  Euclidean + Hungarian                         1.42     3.5   0.562    0.015
+  rot + Bures                                  12.25    30.5   0.333    0.136
+  perm + Bures                                  7.71    19.2   0.344    0.085
+  rot + matched Euclidean                       8.82    22.0   0.341    0.096
+  rot + Euclidean + Hungarian                   2.86     7.1   0.558    0.028
+  Gaussian barycenter                           0.97     2.4   0.819    0.009
+  rot + Gaussian barycenter                     1.60     4.0   0.835    0.017
+  perm + Gaussian barycenter                    0.91     2.3   0.817    0.010
+  rot + Gaussian barycenter t=1/4               6.63    16.5   0.651    0.071
+  Bures + repair (to B)                        13.36    33.3   0.341    0.151
+  rot + Bures + repair                         12.91    32.2   0.335    0.149
+  rot + Gaussian barycenter + repair            2.24     5.6   0.835    0.023
+  Bures, curvature-allocated                   13.05    32.5   0.340    0.152
+  rot + Bures curv. + repair                   12.04    30.0   0.336    0.141
+
+  tin/same: components (retention points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rotation, under Bures                                         5    8.94     [5.48, 12.40]   5/5         t    0.002    0.014
+  permutation, under Bures                                      5   -2.38     [-7.98, 3.22]   2/5         t      0.3     0.61
+  rotation, under Euclidean + Hungarian                         5    3.59      [1.55, 5.63]   5/5  Wilcoxon    0.062     0.25
+  Bures - matched Euclidean (equal displacement), no rotation   5    0.43     [-1.78, 2.63]   2/5         t     0.62     0.62
+  Bures - matched Euclidean (equal displacement), rotated       5    8.56     [4.21, 12.91]   5/5         t   0.0054    0.027
+  Gaussian barycenter - Bures, no rotation                      5  -19.17  [-22.34, -16.00]   0/5         t  7.4e-05  0.00074
+  rotation, under Gaussian barycenter                           5    1.58      [0.94, 2.23]   5/5         t   0.0024    0.015
+  Gaussian barycenter - Bures, rotated                          5  -26.53  [-29.38, -23.68]   0/5         t  1.3e-05  0.00015
+  repair, under Bures                                           5   11.75     [7.06, 16.44]   5/5  Wilcoxon    0.062     0.25
+  repair, under rotated Gaussian barycenter                     5    1.59      [1.08, 2.11]   5/5         t    0.001   0.0093
+  curvature allocation (same displacement)                      5   10.96     [7.03, 14.89]   5/5         t   0.0015    0.012
+
+  tin/same: each new child minus the paper pipeline  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - paper pipeline                                  5   16.25     [8.63, 23.88]   5/5         t   0.0041    0.033
+  perm + Bures - paper pipeline                                 5    4.93    [-1.51, 11.37]   4/5         t      0.1      0.2
+  rot + matched Euclidean - paper pipeline                      5    7.69     [3.30, 12.08]   5/5         t   0.0083     0.05
+  rot + Euclidean + Hungarian - paper pipeline                  5   -7.14   [-13.04, -1.25]   0/5         t    0.028     0.11
+  Gaussian barycenter - paper pipeline                          5  -11.86   [-16.41, -7.31]   0/5         t   0.0019    0.018
+  rot + Gaussian barycenter - paper pipeline                    5  -10.28   [-15.36, -5.20]   0/5         t   0.0049    0.035
+  perm + Gaussian barycenter - paper pipeline                   5  -12.00   [-16.51, -7.50]   0/5         t   0.0018    0.018
+  rot + Gaussian barycenter t=1/4 - paper pipeline              5    2.24     [-3.46, 7.94]   4/5         t     0.34     0.34
+  rot + Bures + repair - paper pipeline                         5   17.91    [12.94, 22.89]   5/5         t  0.00056   0.0062
+  rot + Gaussian barycenter + repair - paper pipeline           5   -8.68   [-14.21, -3.16]   0/5         t    0.012     0.06
+  rot + Bures curv. + repair - paper pipeline                   5   15.76     [0.57, 30.96]   5/5         t    0.045     0.14
+
+  tin/same: each new child minus naive averaging  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - naive                                           5   28.17    [24.59, 31.75]   5/5         t  2.6e-05  0.00023
+  perm + Bures - naive                                          5   16.85    [13.46, 20.24]   5/5         t  0.00016   0.0013
+  rot + matched Euclidean - naive                               5   19.61    [17.56, 21.66]   5/5         t  1.2e-05  0.00012
+  rot + Euclidean + Hungarian - naive                           5    4.77      [3.03, 6.51]   5/5         t   0.0016    0.011
+  Gaussian barycenter - naive                                   5    0.06     [-0.54, 0.65]   3/5         t      0.8        1
+  rot + Gaussian barycenter - naive                             5    1.64      [0.54, 2.74]   5/5         t    0.014    0.058
+  perm + Gaussian barycenter - naive                            5   -0.08     [-0.90, 0.73]   3/5         t     0.79        1
+  rot + Gaussian barycenter t=1/4 - naive                       5   14.16    [12.21, 16.10]   5/5  Wilcoxon    0.062     0.19
+  rot + Bures + repair - naive                                  5   29.83    [27.13, 32.53]   5/5         t  6.7e-06  7.4e-05
+  rot + Gaussian barycenter + repair - naive                    5    3.23      [1.82, 4.65]   5/5         t   0.0032    0.016
+  rot + Bures curv. + repair - naive                            5   27.68    [16.14, 39.22]   5/5         t   0.0026    0.016
+
+  tin/same: does any child beat the better parent? (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - better parent (acc)                             5  -27.89  [-29.27, -26.50]   0/5         t  6.1e-07  1.8e-06
+  perm + Bures - better parent (acc)                            5  -32.43  [-33.65, -31.21]   0/5         t    2e-07    1e-06
+  rot + matched Euclidean - better parent (acc)                 5  -31.32  [-32.07, -30.57]   0/5         t  3.4e-08    2e-07
+  rot + Euclidean + Hungarian - better parent (acc)             5  -37.28  [-37.95, -36.61]   0/5         t    1e-08  8.4e-08
+  Gaussian barycenter - better parent (acc)                     5  -39.17  [-39.72, -38.62]   0/5         t  3.9e-09  4.3e-08
+  rot + Gaussian barycenter - better parent (acc)               5  -38.54  [-39.16, -37.91]   0/5         t  7.2e-09  6.6e-08
+  perm + Gaussian barycenter - better parent (acc)              5  -39.23  [-39.85, -38.60]   0/5         t  6.6e-09  6.6e-08
+  rot + Gaussian barycenter t=1/4 - better parent (acc)         5  -33.51  [-34.33, -32.69]   0/5  Wilcoxon    0.062    0.062
+  rot + Bures + repair - better parent (acc)                    5  -27.23  [-28.43, -26.02]   0/5         t  3.8e-07  1.5e-06
+  rot + Gaussian barycenter + repair - better parent (acc)      5  -37.90  [-38.58, -37.21]   0/5         t  1.1e-08  8.4e-08
+  rot + Bures curv. + repair - better parent (acc)              5  -28.10  [-32.71, -23.48]   0/5         t  7.2e-05  0.00014
+
+=== tin, independent initialisation  (n=5 pairs)
+  better parent 40.14%   ensemble 42.64%   residual alignment score identity/rot/perm 0.01/0.70/0.35   rotated-A acc 34.86 (A 40.14)
+  child                                          acc    ret%    disp  agree_B
+  naive averaging                               0.85     2.1   0.631    0.009
+  paper pipeline (FGW, Bures, Sinkhorn)         5.27    13.1   0.400    0.057
+  Bures                                         4.27    10.7   0.364    0.045
+  Bures t=1/4                                  25.38    63.3   0.182    0.309
+  matched Euclidean                             8.25    20.6   0.369    0.089
+  Euclidean + Hungarian                         1.15     2.9   0.577    0.010
+  rot + Bures                                  11.01    27.4   0.343    0.122
+  perm + Bures                                  6.16    15.4   0.357    0.066
+  rot + matched Euclidean                       8.35    20.8   0.350    0.090
+  rot + Euclidean + Hungarian                   2.98     7.4   0.562    0.029
+  Gaussian barycenter                           0.63     1.6   0.817    0.006
+  rot + Gaussian barycenter                     1.82     4.5   0.841    0.018
+  perm + Gaussian barycenter                    1.03     2.6   0.821    0.010
+  rot + Gaussian barycenter t=1/4               6.69    16.7   0.655    0.072
+  Bures + repair (to B)                         5.51    13.8   0.365    0.061
+  rot + Bures + repair                         11.96    29.8   0.344    0.136
+  rot + Gaussian barycenter + repair            2.22     5.5   0.841    0.024
+  Bures, curvature-allocated                    9.04    22.6   0.364    0.104
+  rot + Bures curv. + repair                    9.87    24.6   0.345    0.113
+
+  tin/cross: components (retention points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rotation, under Bures                                         5   16.76    [12.17, 21.35]   5/5         t  0.00053   0.0048
+  permutation, under Bures                                      5    4.71      [1.87, 7.54]   5/5         t     0.01     0.05
+  rotation, under Euclidean + Hungarian                         5    4.56      [2.08, 7.03]   5/5         t   0.0069    0.041
+  Bures - matched Euclidean (equal displacement), no rotation   5   -9.93   [-12.17, -7.69]   0/5         t  0.00025   0.0025
+  Bures - matched Euclidean (equal displacement), rotated       5    6.61    [-0.33, 13.56]   4/5         t    0.057     0.21
+  Gaussian barycenter - Bures, no rotation                      5   -9.09   [-12.45, -5.72]   0/5         t   0.0017    0.014
+  rotation, under Gaussian barycenter                           5    2.97      [1.73, 4.22]   5/5         t   0.0027    0.019
+  Gaussian barycenter - Bures, rotated                          5  -22.88  [-26.60, -19.15]   0/5         t  6.9e-05  0.00076
+  repair, under Bures                                           5    3.11     [-3.10, 9.31]   4/5         t     0.24     0.24
+  repair, under rotated Gaussian barycenter                     5    1.00     [-0.36, 2.37]   4/5         t     0.11     0.22
+  curvature allocation (same displacement)                      5   11.98    [-0.30, 24.27]   4/5         t    0.054     0.21
+
+  tin/cross: each new child minus the paper pipeline  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - paper pipeline                                  5   14.28     [9.94, 18.62]   5/5         t   0.0008   0.0072
+  perm + Bures - paper pipeline                                 5    2.22     [-0.76, 5.20]   4/5         t     0.11     0.22
+  rot + matched Euclidean - paper pipeline                      5    7.67     [0.98, 14.35]   5/5         t    0.033     0.13
+  rot + Euclidean + Hungarian - paper pipeline                  5   -5.71    [-9.99, -1.44]   0/5         t    0.021      0.1
+  Gaussian barycenter - paper pipeline                          5  -11.57   [-14.89, -8.26]   0/5         t  0.00063   0.0063
+  rot + Gaussian barycenter - paper pipeline                    5   -8.60   [-12.72, -4.47]   0/5         t   0.0044     0.03
+  perm + Gaussian barycenter - paper pipeline                   5  -10.56   [-13.94, -7.19]   0/5  Wilcoxon    0.062     0.19
+  rot + Gaussian barycenter t=1/4 - paper pipeline              5    3.52     [-2.26, 9.30]   4/5         t     0.17     0.22
+  rot + Bures + repair - paper pipeline                         5   16.65    [12.01, 21.30]   5/5         t  0.00057   0.0063
+  rot + Gaussian barycenter + repair - paper pipeline           5   -7.60   [-10.58, -4.61]   0/5         t   0.0021    0.017
+  rot + Bures curv. + repair - paper pipeline                   5   11.48     [6.00, 16.95]   5/5         t   0.0043     0.03
+
+  tin/cross: each new child minus naive averaging  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - naive                                           5   25.28    [21.87, 28.69]   5/5         t  3.3e-05   0.0003
+  perm + Bures - naive                                          5   13.23     [9.64, 16.82]   5/5         t  0.00051   0.0036
+  rot + matched Euclidean - naive                               5   18.67    [13.40, 23.94]   5/5         t   0.0006   0.0036
+  rot + Euclidean + Hungarian - naive                           5    5.30      [2.89, 7.71]   5/5         t   0.0037    0.015
+  Gaussian barycenter - naive                                   5   -0.57     [-1.16, 0.02]   1/5         t    0.056     0.11
+  rot + Gaussian barycenter - naive                             5    2.41      [0.94, 3.88]   5/5         t     0.01    0.031
+  perm + Gaussian barycenter - naive                            5    0.44     [-0.45, 1.34]   4/5         t     0.24     0.24
+  rot + Gaussian barycenter t=1/4 - naive                       5   14.52    [11.13, 17.92]   5/5         t  0.00029   0.0023
+  rot + Bures + repair - naive                                  5   27.66    [24.99, 30.33]   5/5         t  8.7e-06  9.6e-05
+  rot + Gaussian barycenter + repair - naive                    5    3.41      [3.02, 3.81]   5/5         t  1.8e-05  0.00018
+  rot + Bures curv. + repair - naive                            5   22.49    [15.29, 29.68]   5/5         t  0.00097   0.0049
+
+  tin/cross: does any child beat the better parent? (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  rot + Bures - better parent (acc)                             5  -29.13  [-30.29, -27.97]   0/5         t  2.5e-07  1.3e-06
+  perm + Bures - better parent (acc)                            5  -33.98  [-35.87, -32.10]   0/5         t  9.6e-07  3.8e-06
+  rot + matched Euclidean - better parent (acc)                 5  -31.79  [-34.01, -29.58]   0/5         t  2.4e-06  7.1e-06
+  rot + Euclidean + Hungarian - better parent (acc)             5  -37.16  [-38.07, -36.24]   0/5         t  3.7e-08  2.9e-07
+  Gaussian barycenter - better parent (acc)                     5  -39.51  [-40.09, -38.93]   0/5         t  4.7e-09  5.1e-08
+  rot + Gaussian barycenter - better parent (acc)               5  -38.31  [-38.83, -37.80]   0/5  Wilcoxon    0.062    0.062
+  perm + Gaussian barycenter - better parent (acc)              5  -39.11  [-39.89, -38.33]   0/5         t  1.6e-08  1.4e-07
+  rot + Gaussian barycenter t=1/4 - better parent (acc)         5  -33.45  [-34.70, -32.20]   0/5         t    2e-07  1.2e-06
+  rot + Bures + repair - better parent (acc)                    5  -28.18  [-29.13, -27.23]   0/5         t  1.3e-07  9.1e-07
+  rot + Gaussian barycenter + repair - better parent (acc)      5  -37.91  [-38.56, -37.27]   0/5         t  8.6e-09  8.6e-08
+  rot + Bures curv. + repair - better parent (acc)              5  -30.27  [-33.47, -27.07]   0/5         t  1.3e-05  2.5e-05

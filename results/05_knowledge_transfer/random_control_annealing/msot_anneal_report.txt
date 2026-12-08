@@ -1,0 +1,90 @@
+
+=== tin, independent initialisation, 5 pairs, 10 epochs at lr 0.0003
+  better parent (untouched) 40.14%   ensemble 42.64%
+  child                                          ep0     ep1     ep2     ep3     ep5     ep7    ep10  mean1-E  reach
+  depth ramp, t=0.65 budget                     0.90   26.05   34.31   37.73   40.52   41.39   41.69    38.53    5.0
+  depth ramp, t=0.8 budget                      0.53   17.61   25.92   30.22   35.34   37.41   38.35    32.99     --  (0/5 reach)
+  CONTROL: ramp toward random init              8.87   38.41   41.81   42.87   43.88   44.23   44.36    43.17    2.0
+  annealed fusion -> ramp 0.65 (ours)          26.62   37.16   34.15   38.53   40.57   40.83   41.07    39.47    5.2
+  annealed fusion -> ramp 0.8 (ours)           26.62   35.47   29.02   35.65   39.61   40.94   41.42    38.30    6.4
+  CONTROL: annealed toward random init         37.40   39.99   39.58   41.94   43.10   43.17   43.19    42.29    2.0
+
+  tin: after 1 epoch(s) (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  depth ramp, t=0.8 budget - ramp 0.65                          5   -8.45    [-9.43, -7.47]   0/5  Wilcoxon    0.062     0.19
+  CONTROL: ramp toward random init - ramp 0.65                  5   12.36    [10.91, 13.81]   5/5         t  1.9e-05  0.00019
+  annealed fusion -> ramp 0.65 (ours) - ramp 0.65               5   11.11     [9.96, 12.26]   5/5         t  1.1e-05  0.00014
+  annealed fusion -> ramp 0.8 (ours) - ramp 0.65                5    9.41     [8.01, 10.82]   5/5         t  4.9e-05  0.00034
+  CONTROL: annealed toward random init - ramp 0.65              5   13.94    [12.06, 15.82]   5/5         t  3.3e-05  0.00026
+  annealed -> 0.8 - ramp 0.8                                    5   17.86    [16.36, 19.36]   5/5         t    5e-06  7.9e-05
+  ramp 0.65 - CONTROL random ramp (does Parent A matter?)       5  -12.36  [-13.81, -10.91]   0/5         t  1.9e-05  0.00019
+  annealed - CONTROL annealed random                            5   -2.83    [-3.68, -1.98]   0/5         t  0.00075   0.0038
+  depth ramp, t=0.65 budget - better parent (untouched)         5  -14.08  [-15.45, -12.72]   0/5         t  8.8e-06  0.00012
+  depth ramp, t=0.8 budget - better parent (untouched)          5  -22.53  [-24.24, -20.82]   0/5         t  3.3e-06  5.7e-05
+  CONTROL: ramp toward random init - better parent (untouched)  5   -1.72    [-2.31, -1.14]   0/5         t   0.0012    0.005
+  annealed fusion -> ramp 0.65 (ours) - better parent (untouched)  5   -2.98    [-3.56, -2.39]   0/5         t  0.00014  0.00087
+  annealed fusion -> ramp 0.8 (ours) - better parent (untouched)  5   -4.67    [-5.47, -3.87]   0/5  Wilcoxon    0.062     0.19
+  CONTROL: annealed toward random init - better parent (untouched)  5   -0.14     [-1.14, 0.85]   2/5         t     0.71     0.71
+  depth ramp, t=0.65 budget - ensemble                          5  -16.58  [-18.25, -14.91]   0/5         t    1e-05  0.00013
+  annealed fusion -> ramp 0.65 (ours) - ensemble                5   -5.48    [-6.09, -4.86]   0/5         t  1.6e-05  0.00018
+  annealed fusion -> ramp 0.8 (ours) - ensemble                 5   -7.17    [-7.81, -6.53]   0/5         t  6.5e-06  9.8e-05
+
+  tin: after 3 epoch(s) (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  depth ramp, t=0.8 budget - ramp 0.65                          5   -7.51    [-8.77, -6.25]   0/5         t  7.9e-05  0.00074
+  CONTROL: ramp toward random init - ramp 0.65                  5    5.15      [4.72, 5.58]   5/5         t  4.9e-06  6.4e-05
+  annealed fusion -> ramp 0.65 (ours) - ramp 0.65               5    0.80      [0.31, 1.30]   5/5         t    0.011    0.022
+  annealed fusion -> ramp 0.8 (ours) - ramp 0.65                5   -2.08    [-2.47, -1.69]   0/5         t  0.00012  0.00084
+  CONTROL: annealed toward random init - ramp 0.65              5    4.21      [3.72, 4.71]   5/5         t  1.9e-05  0.00021
+  annealed -> 0.8 - ramp 0.8                                    5    5.44      [4.46, 6.41]   5/5         t   0.0001  0.00082
+  ramp 0.65 - CONTROL random ramp (does Parent A matter?)       5   -5.15    [-5.58, -4.72]   0/5         t  4.9e-06  6.4e-05
+  annealed - CONTROL annealed random                            5   -3.41    [-3.97, -2.85]   0/5         t  7.4e-05  0.00074
+  depth ramp, t=0.65 budget - better parent (untouched)         5   -2.41    [-3.05, -1.77]   0/5         t  0.00047   0.0019
+  depth ramp, t=0.8 budget - better parent (untouched)          5   -9.92   [-10.66, -9.19]   0/5         t    3e-06  4.5e-05
+  CONTROL: ramp toward random init - better parent (untouched)  5    2.74      [2.22, 3.25]   5/5         t  0.00012  0.00084
+  annealed fusion -> ramp 0.65 (ours) - better parent (untouched)  5   -1.61    [-2.64, -0.57]   0/5         t    0.013    0.022
+  annealed fusion -> ramp 0.8 (ours) - better parent (untouched)  5   -4.49    [-4.81, -4.17]   0/5         t  2.6e-06  4.2e-05
+  CONTROL: annealed toward random init - better parent (untouched)  5    1.80      [0.81, 2.80]   5/5         t   0.0073    0.022
+  depth ramp, t=0.65 budget - ensemble                          5   -4.91    [-5.28, -4.54]   0/5         t  3.1e-06  4.5e-05
+  annealed fusion -> ramp 0.65 (ours) - ensemble                5   -4.11    [-4.88, -3.34]   0/5         t  0.00012  0.00084
+  annealed fusion -> ramp 0.8 (ours) - ensemble                 5   -6.99    [-7.27, -6.70]   0/5         t  2.9e-07    5e-06
+
+  tin: after 10 epoch(s) (final) (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  depth ramp, t=0.8 budget - ramp 0.65                          5   -3.34    [-4.37, -2.31]   0/5         t  0.00084     0.01
+  CONTROL: ramp toward random init - ramp 0.65                  5    2.67      [2.28, 3.05]   5/5         t  4.2e-05  0.00071
+  annealed fusion -> ramp 0.65 (ours) - ramp 0.65               5   -0.62    [-1.22, -0.02]   0/5         t    0.045    0.089
+  annealed fusion -> ramp 0.8 (ours) - ramp 0.65                5   -0.27     [-0.75, 0.21]   1/5         t     0.19     0.19
+  CONTROL: annealed toward random init - ramp 0.65              5    1.50      [0.86, 2.14]   5/5         t   0.0029    0.026
+  annealed -> 0.8 - ramp 0.8                                    5    3.08      [2.21, 3.94]   5/5         t  0.00059   0.0077
+  ramp 0.65 - CONTROL random ramp (does Parent A matter?)       5   -2.67    [-3.05, -2.28]   0/5         t  4.2e-05  0.00071
+  annealed - CONTROL annealed random                            5   -2.12    [-2.99, -1.25]   0/5         t   0.0025    0.026
+  depth ramp, t=0.65 budget - better parent (untouched)         5    1.55      [0.84, 2.27]   5/5         t   0.0038    0.026
+  depth ramp, t=0.8 budget - better parent (untouched)          5   -1.79    [-2.52, -1.06]   0/5         t   0.0024    0.026
+  CONTROL: ramp toward random init - better parent (untouched)  5    4.22      [3.35, 5.09]   5/5         t  0.00018   0.0027
+  annealed fusion -> ramp 0.65 (ours) - better parent (untouched)  5    0.93      [0.25, 1.61]   5/5         t    0.019    0.057
+  annealed fusion -> ramp 0.8 (ours) - better parent (untouched)  5    1.28      [0.73, 1.83]   5/5         t   0.0029    0.026
+  CONTROL: annealed toward random init - better parent (untouched)  5    3.05      [2.30, 3.81]   5/5         t  0.00036    0.005
+  depth ramp, t=0.65 budget - ensemble                          5   -0.95    [-1.43, -0.47]   0/5         t   0.0053    0.026
+  annealed fusion -> ramp 0.65 (ours) - ensemble                5   -1.57    [-2.28, -0.86]   0/5         t   0.0036    0.026
+  annealed fusion -> ramp 0.8 (ours) - ensemble                 5   -1.22    [-1.72, -0.71]   0/5         t   0.0026    0.026
+
+  tin: mean over epochs 1-10 (accuracy points)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  depth ramp, t=0.8 budget - ramp 0.65                          5   -5.54    [-6.38, -4.69]   0/5         t  5.4e-05   0.0007
+  CONTROL: ramp toward random init - ramp 0.65                  5    4.64      [3.99, 5.28]   5/5         t  3.7e-05  0.00059
+  annealed fusion -> ramp 0.65 (ours) - ramp 0.65               5    0.94      [0.60, 1.28]   5/5  Wilcoxon    0.062     0.13
+  annealed fusion -> ramp 0.8 (ours) - ramp 0.65                5   -0.23    [-0.38, -0.08]   0/5         t    0.013    0.051
+  CONTROL: annealed toward random init - ramp 0.65              5    3.76      [3.07, 4.46]   5/5         t  0.00012   0.0012
+  annealed -> 0.8 - ramp 0.8                                    5    5.30      [4.39, 6.21]   5/5         t  8.5e-05  0.00099
+  ramp 0.65 - CONTROL random ramp (does Parent A matter?)       5   -4.64    [-5.28, -3.99]   0/5         t  3.7e-05  0.00059
+  annealed - CONTROL annealed random                            5   -2.82    [-3.41, -2.24]   0/5         t  0.00018   0.0016
+  depth ramp, t=0.65 budget - better parent (untouched)         5   -1.61    [-2.23, -0.99]   0/5         t    0.002     0.01
+  depth ramp, t=0.8 budget - better parent (untouched)          5   -7.14    [-8.08, -6.21]   0/5         t  2.9e-05   0.0005
+  CONTROL: ramp toward random init - better parent (untouched)  5    3.03      [2.29, 3.77]   5/5         t  0.00034   0.0027
+  annealed fusion -> ramp 0.65 (ours) - better parent (untouched)  5   -0.67    [-1.30, -0.03]   0/5         t    0.043     0.13
+  annealed fusion -> ramp 0.8 (ours) - better parent (untouched)  5   -1.84    [-2.44, -1.24]   0/5         t    0.001   0.0073
+  CONTROL: annealed toward random init - better parent (untouched)  5    2.16      [1.43, 2.88]   5/5         t   0.0012   0.0073
+  depth ramp, t=0.65 budget - ensemble                          5   -4.11    [-4.69, -3.52]   0/5         t  4.1e-05  0.00059
+  annealed fusion -> ramp 0.65 (ours) - ensemble                5   -3.17    [-3.71, -2.63]   0/5         t  8.3e-05  0.00099
+  annealed fusion -> ramp 0.8 (ours) - ensemble                 5   -4.34    [-4.82, -3.86]   0/5  Wilcoxon    0.062     0.13

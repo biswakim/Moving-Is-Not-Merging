@@ -1,0 +1,226 @@
+=== Stitching class-split parents (Tiny-ImageNet, independent pairs, 5 pairs)
+  parent A 22.52   parent B 19.79   ensemble 32.60  (ensemble cost: 18 blocks; Parent B: 12)
+
+  zero-shot grid: accuracy all / A half / B half, held-out stitch fit error (1 - R^2), blocks; mean over pairs
+  k=3  fgw  j=1.6  bures_paired  probsum   31.12  32.80  29.44   0.210  17
+  k=3  fgw  j=1.6  bures         probsum   17.50   0.42  34.58   1.990  17
+  k=3  fgw  j=1.6  procrustes    probsum   30.08  30.56  29.59   0.265  17
+  k=3  fgw  j=1.6  lstsq         probsum   31.32  32.99  29.65   0.160  17
+  k=3  fgw  j=1.6  identity      probsum   16.43   0.39  32.46   2.139  17
+  k=3  fgw  j=1.6  bures_paired  routed    29.42  38.91  19.93   0.210  17
+  k=3  fgw  j=1.6  bures         routed     9.15   1.00  17.30   1.990  17
+  k=3  fgw  j=1.6  procrustes    routed    28.30  36.56  20.04   0.265  17
+  k=3  fgw  j=1.6  lstsq         routed    29.79  39.06  20.52   0.160  17
+  k=3  fgw  j=1.6  identity      routed     9.19   0.74  17.65   2.139  17
+  k=6  fgw  j=3.4  bures_paired  probsum   26.09  20.95  31.24   0.605  14
+  k=6  fgw  j=3.4  bures         probsum   17.81   0.26  35.35   2.019  14
+  k=6  fgw  j=3.4  procrustes    probsum   24.45  17.15  31.75   0.556  14
+  k=6  fgw  j=3.4  lstsq         probsum   26.99  23.28  30.70   0.423  14
+  k=6  fgw  j=3.4  identity      probsum   17.91   0.31  35.51   1.998  14
+  k=6  fgw  j=3.4  bures_paired  routed    23.62  28.08  19.16   0.605  14
+  k=6  fgw  j=3.4  bures         routed     9.12   0.78  17.47   2.019  14
+  k=6  fgw  j=3.4  procrustes    routed    21.56  24.74  18.39   0.556  14
+  k=6  fgw  j=3.4  lstsq         routed    24.56  30.42  18.70   0.423  14
+  k=6  fgw  j=3.4  identity      routed     9.40   0.88  17.91   1.998  14
+  k=6  fgw  j=3.4  random_branch routed     8.27   0.93  15.61     nan  14
+  k=9  fgw  j=4.4  bures_paired  probsum   21.66  10.40  32.93   0.977  13
+  k=9  fgw  j=4.4  bures         probsum   18.09   0.42  35.77   2.017  13
+  k=9  fgw  j=4.4  procrustes    probsum   19.88   5.44  34.32   0.773  13
+  k=9  fgw  j=4.4  lstsq         probsum   22.42  12.19  32.65   0.637  13
+  k=9  fgw  j=4.4  identity      probsum   18.30   0.24  36.36   1.939  13
+  k=9  fgw  j=4.4  bures_paired  routed    17.78  16.73  18.82   0.977  13
+  k=9  fgw  j=4.4  bures         routed     9.12   1.03  17.22   2.017  13
+  k=9  fgw  j=4.4  procrustes    routed    14.23  10.43  18.02   0.773  13
+  k=9  fgw  j=4.4  lstsq         routed    18.40  18.56  18.24   0.637  13
+  k=9  fgw  j=4.4  identity      routed     9.10   0.93  17.28   1.939  13
+
+  zero-shot (accuracy points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  k=3: bures_paired - bures                                     5   20.27    [18.55, 21.98]   5/5         t  5.1e-06  9.2e-05
+  k=3: bures_paired - procrustes                                5    1.11      [0.07, 2.16]   5/5         t    0.042     0.13
+  k=3: bures_paired - lstsq                                     5   -0.37     [-0.83, 0.09]   1/5         t    0.088     0.13
+  k=3: bures_paired - identity                                  5   20.23    [18.92, 21.54]   5/5         t  1.8e-06  3.4e-05
+  k=3: routed - summed probabilities                            5   -1.70    [-2.47, -0.93]   0/5         t   0.0036    0.018
+  k=3: bures_paired - ensemble                                  5   -3.19    [-3.79, -2.59]   0/5         t  0.00012   0.0018
+  k=6: bures_paired - bures                                     5   14.50    [11.69, 17.31]   5/5         t  0.00014   0.0019
+  k=6: bures_paired - procrustes                                5    2.06      [1.52, 2.60]   5/5         t  0.00046   0.0047
+  k=6: bures_paired - lstsq                                     5   -0.93    [-1.65, -0.22]   0/5         t    0.023     0.09
+  k=6: bures_paired - identity                                  5   14.23    [11.74, 16.71]   5/5         t  9.1e-05   0.0016
+  k=6: routed - summed probabilities                            5   -2.47    [-3.06, -1.88]   0/5         t  0.00031   0.0037
+  k=6: bures_paired - ensemble                                  5   -8.98   [-12.19, -5.77]   0/5         t   0.0015   0.0089
+  k=9: bures_paired - bures                                     5    8.66     [6.01, 11.30]   5/5         t  0.00082   0.0065
+  k=9: bures_paired - procrustes                                5    3.55      [2.61, 4.49]   5/5         t  0.00047   0.0047
+  k=9: bures_paired - lstsq                                     5   -0.62     [-1.26, 0.01]   0/5         t    0.053     0.13
+  k=9: bures_paired - identity                                  5    8.67     [5.88, 11.46]   5/5         t  0.00099   0.0069
+  k=9: routed - summed probabilities                            5   -3.89    [-4.89, -2.88]   0/5         t  0.00043   0.0047
+  k=9: bures_paired - ensemble                                  5  -14.83  [-18.00, -11.65]   0/5         t   0.0002   0.0026
+  k=6: bures_paired - CONTROL random branch                     5   15.36    [12.60, 18.12]   5/5         t   0.0001   0.0016
+
+--- stitch only, 1% of the training images (5 pairs)
+  child                                            ep0     ep1   final    mean  A half  B half
+  STITCH bures_paired (ours)                     23.62   24.07   24.92   24.71   29.46   20.38
+  stitch bures (unpaired)                         9.12    9.58   11.20   10.75    1.44   20.96
+  stitch procrustes                              21.56   22.77   24.36   24.04   28.43   20.30
+  stitch least squares                           24.56   25.10   25.94   25.73   31.01   20.88
+  earlier CONTROL: random ramp + head (earlier run)   10.34   13.15   17.16   16.92   12.10   22.22
+  earlier best fusion (rotation + ramp + head) (earlier run)    3.16    4.90   10.76    9.81    7.95   13.58
+  Parent A fine-tuned (earlier run)              22.52   22.25   19.93   20.22   39.76    0.10
+  Parent B fine-tuned (earlier run)              19.79   19.50   18.19   18.16    0.51   35.88
+  MSOT pipeline (paper) (earlier run)             8.76   10.54   13.15   13.04    0.28   26.03
+
+  Sf01: final accuracy (points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   13.72    [10.91, 16.52]   5/5         t  0.00017   0.0016
+  ours - stitch procrustes                                      5    0.56      [0.17, 0.95]   5/5         t    0.016    0.032
+  ours - stitch least squares                                   5   -1.02    [-1.75, -0.30]   0/5         t    0.017    0.032
+  ours - earlier CONTROL: random ramp + head                    5    7.76     [5.14, 10.38]   5/5         t   0.0012   0.0084
+  ours - earlier best fusion (rotation + ramp + head)           5   14.16    [11.90, 16.42]   5/5         t  6.4e-05  0.00071
+  ours - Parent A fine-tuned                                    5    5.00      [2.18, 7.81]   5/5         t   0.0079    0.032
+  ours - Parent B fine-tuned                                    5    6.73      [4.27, 9.18]   5/5         t   0.0016   0.0087
+  ours - MSOT pipeline (paper)                                  5   11.77     [9.40, 14.14]   5/5         t  0.00016   0.0016
+  ours - better fine-tuned parent                               5    5.00      [2.18, 7.81]   5/5         t   0.0079    0.032
+  ours - ensemble (zero-shot)                                   5   -7.68   [-10.41, -4.95]   0/5         t   0.0014   0.0087
+  least squares - ensemble (zero-shot)                          5   -6.66    [-8.78, -4.54]   0/5         t  0.00096   0.0076
+
+  Sf01: final accuracy on Parent A's 100 classes  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   28.02    [23.60, 32.43]   5/5         t  6.1e-05  0.00018
+  ours - stitch procrustes                                      5    1.03      [0.25, 1.81]   5/5  Wilcoxon    0.062    0.062
+  ours - stitch least squares                                   5   -1.55    [-2.42, -0.67]   0/5         t   0.0079    0.016
+
+--- stitch only, 10% of the training images (5 pairs)
+  child                                            ep0     ep1   final    mean  A half  B half
+  STITCH bures_paired (ours)                     23.62   25.39   27.69   27.13   31.45   23.93
+  stitch bures (unpaired)                         9.12   11.55   18.98   16.98   12.22   25.74
+  stitch procrustes                              21.56   25.22   27.94   27.30   32.22   23.66
+  stitch least squares                           24.56   26.64   28.53   28.08   32.63   24.44
+  earlier CONTROL: random ramp + head (earlier run)   10.34   18.56   27.05   26.51   25.95   28.15
+  earlier best fusion (rotation + ramp + head) (earlier run)    3.16    9.69   22.70   21.38   21.75   23.64
+  Parent A fine-tuned (earlier run)              22.52   20.67   25.72   24.06   37.71   13.74
+  Parent B fine-tuned (earlier run)              19.79   18.29   25.28   23.48   23.08   27.48
+  MSOT pipeline (paper) (earlier run)             8.76   15.14   25.77   23.11   22.19   29.36
+
+  Sf10: final accuracy (points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5    8.71     [6.50, 10.93]   5/5         t   0.0004   0.0044
+  ours - stitch procrustes                                      5   -0.25     [-0.98, 0.49]   1/5         t      0.4     0.78
+  ours - stitch least squares                                   5   -0.84    [-1.53, -0.16]   0/5         t    0.026     0.15
+  ours - earlier CONTROL: random ramp + head                    5    0.64     [-1.19, 2.47]   3/5         t     0.39     0.78
+  ours - earlier best fusion (rotation + ramp + head)           5    4.99      [3.56, 6.42]   5/5         t  0.00063   0.0063
+  ours - Parent A fine-tuned                                    5    1.97      [0.10, 3.83]   4/5         t    0.043     0.15
+  ours - Parent B fine-tuned                                    5    2.41      [0.89, 3.93]   5/5         t    0.012    0.082
+  ours - MSOT pipeline (paper)                                  5    1.92      [0.40, 3.43]   5/5         t    0.025     0.15
+  ours - better fine-tuned parent                               5    1.77      [0.22, 3.32]   4/5         t    0.034     0.15
+  ours - ensemble (zero-shot)                                   5   -4.91    [-6.79, -3.04]   0/5         t   0.0019    0.015
+  least squares - ensemble (zero-shot)                          5   -4.07    [-5.32, -2.82]   0/5         t  0.00083   0.0075
+
+  Sf10: final accuracy on Parent A's 100 classes  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   19.23    [15.79, 22.66]   5/5         t   0.0001   0.0003
+  ours - stitch procrustes                                      5   -0.77     [-1.61, 0.07]   0/5  Wilcoxon    0.062    0.062
+  ours - stitch least squares                                   5   -1.18    [-2.01, -0.36]   0/5         t    0.016    0.033
+
+--- full fine-tuning, 1% of the training images (5 pairs)
+  child                                            ep0     ep1   final    mean  A half  B half
+  STITCH bures_paired (ours)                     23.62   24.44   24.17   24.67   26.84   21.51
+  stitch bures (unpaired)                         9.12   10.67   13.95   13.73    6.99   20.90
+  stitch procrustes                              21.56   23.17   23.81   24.23   26.08   21.53
+  stitch least squares                           24.56   25.57   24.73   25.39   27.97   21.49
+  CONTROL: stitch to random branch                8.27    9.79   16.30   15.77   11.36   21.24
+  earlier CONTROL: random ramp + head (earlier run)   10.34   13.15   17.16   16.92   12.10   22.22
+  earlier best fusion (rotation + ramp + head) (earlier run)    3.16    4.90   10.76    9.81    7.95   13.58
+  Parent A fine-tuned (earlier run)              22.52   22.25   19.93   20.22   39.76    0.10
+  Parent B fine-tuned (earlier run)              19.79   19.50   18.19   18.16    0.51   35.88
+  MSOT pipeline (paper) (earlier run)             8.76   10.54   13.15   13.04    0.28   26.03
+
+  Ff01: final accuracy (points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   10.23     [8.31, 12.15]   5/5         t  0.00012   0.0012
+  ours - stitch procrustes                                      5    0.37     [-0.11, 0.85]   4/5         t      0.1      0.1
+  ours - stitch least squares                                   5   -0.55    [-1.00, -0.11]   0/5         t    0.026    0.053
+  ours - CONTROL: stitch to random branch                       5    7.88      [6.19, 9.56]   5/5         t   0.0002   0.0018
+  ours - earlier CONTROL: random ramp + head                    5    7.01      [5.05, 8.98]   5/5         t  0.00058   0.0035
+  ours - earlier best fusion (rotation + ramp + head)           5   13.41    [11.87, 14.95]   5/5         t  1.7e-05  0.00021
+  ours - Parent A fine-tuned                                    5    4.25      [2.18, 6.32]   5/5         t   0.0047    0.019
+  ours - Parent B fine-tuned                                    5    5.98      [4.21, 7.75]   5/5         t  0.00072   0.0036
+  ours - MSOT pipeline (paper)                                  5   11.02     [9.37, 12.68]   5/5         t    5e-05  0.00055
+  ours - better fine-tuned parent                               5    4.25      [2.18, 6.32]   5/5         t   0.0047    0.019
+  ours - ensemble (zero-shot)                                   5   -8.43   [-10.41, -6.45]   0/5         t  0.00029   0.0023
+  least squares - ensemble (zero-shot)                          5   -7.88    [-9.96, -5.79]   0/5         t  0.00046   0.0032
+
+  Ff01: final accuracy on Parent A's 100 classes  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   19.84    [16.30, 23.39]   5/5         t   0.0001   0.0003
+  ours - stitch procrustes                                      5    0.76     [-0.11, 1.63]   4/5         t    0.073    0.073
+  ours - stitch least squares                                   5   -1.13    [-1.62, -0.65]   0/5         t   0.0029   0.0059
+  ours - CONTROL: stitch to random branch                       5   15.48    [13.42, 17.54]   5/5         t  3.1e-05  0.00012
+
+--- full fine-tuning, 10% of the training images (5 pairs)
+  child                                            ep0     ep1   final    mean  A half  B half
+  STITCH bures_paired (ours)                     23.62   27.22   27.49   27.96   32.23   22.75
+  stitch bures (unpaired)                         9.12   16.26   22.86   22.57   24.11   21.60
+  stitch procrustes                              21.56   26.78   27.66   28.10   32.56   22.76
+  stitch least squares                           24.56   28.07   27.74   28.30   33.05   22.42
+  CONTROL: stitch to random branch                8.27   17.18   25.81   24.89   28.11   23.51
+  earlier CONTROL: random ramp + head (earlier run)   10.34   18.56   27.05   26.51   25.95   28.15
+  earlier best fusion (rotation + ramp + head) (earlier run)    3.16    9.69   22.70   21.38   21.75   23.64
+  Parent A fine-tuned (earlier run)              22.52   20.67   25.72   24.06   37.71   13.74
+  Parent B fine-tuned (earlier run)              19.79   18.29   25.28   23.48   23.08   27.48
+  MSOT pipeline (paper) (earlier run)             8.76   15.14   25.77   23.11   22.19   29.36
+
+  Ff10: final accuracy (points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5    4.63      [3.21, 6.06]   5/5         t  0.00083   0.0075
+  ours - stitch procrustes                                      5   -0.17     [-0.57, 0.23]   3/5         t      0.3      0.6
+  ours - stitch least squares                                   5   -0.25     [-0.64, 0.15]   0/5  Wilcoxon    0.062     0.19
+  ours - CONTROL: stitch to random branch                       5    1.68      [0.77, 2.60]   5/5         t    0.007    0.055
+  ours - earlier CONTROL: random ramp + head                    5    0.44     [-1.05, 1.92]   4/5         t     0.46      0.6
+  ours - earlier best fusion (rotation + ramp + head)           5    4.79      [3.64, 5.94]   5/5         t  0.00032   0.0035
+  ours - Parent A fine-tuned                                    5    1.77      [0.42, 3.11]   5/5         t    0.022    0.088
+  ours - Parent B fine-tuned                                    5    2.21      [1.02, 3.41]   5/5         t   0.0068    0.055
+  ours - MSOT pipeline (paper)                                  5    1.72      [0.69, 2.74]   5/5         t   0.0098    0.059
+  ours - better fine-tuned parent                               5    1.57      [0.50, 2.64]   5/5         t    0.015    0.076
+  ours - ensemble (zero-shot)                                   5   -5.11    [-6.44, -3.78]   0/5         t  0.00044   0.0044
+  least squares - ensemble (zero-shot)                          5   -4.87    [-5.87, -3.87]   0/5         t  0.00017   0.0021
+
+  Ff10: final accuracy on Parent A's 100 classes  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5    8.12     [6.20, 10.04]   5/5         t   0.0003   0.0012
+  ours - stitch procrustes                                      5   -0.33     [-1.04, 0.39]   1/5         t     0.27     0.27
+  ours - stitch least squares                                   5   -0.82    [-1.31, -0.33]   0/5         t   0.0099     0.02
+  ours - CONTROL: stitch to random branch                       5    4.12      [2.92, 5.33]   5/5         t  0.00069   0.0021
+
+--- full fine-tuning, 100% of the training images (5 pairs)
+  child                                            ep0     ep1   final    mean  A half  B half
+  STITCH bures_paired (ours)                     23.62   31.34   34.01   33.40   39.54   28.47
+  stitch bures (unpaired)                         9.12   26.14   34.10   32.33   38.97   29.24
+  stitch procrustes                              21.56   31.41   34.13   33.44   39.80   28.47
+  stitch least squares                           24.56   31.67   33.99   33.38   39.66   28.32
+  CONTROL: stitch to random branch                8.27   25.73   34.38   32.10   38.71   30.06
+  earlier CONTROL: random ramp + head (earlier run)   10.34   31.15   38.47   36.95   38.59   38.36
+  earlier best fusion (rotation + ramp + head) (earlier run)    3.16   25.70   37.42   34.87   37.03   37.80
+  Parent A fine-tuned (earlier run)              22.52   23.83   34.11   31.84   41.26   26.97
+  Parent B fine-tuned (earlier run)              19.79   22.47   32.61   30.52   33.51   31.71
+  MSOT pipeline (paper) (earlier run)             8.76   24.16   35.02   32.93   34.34   35.70
+
+  Ff100: final accuracy (points, all 200 classes)  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5   -0.10     [-0.60, 0.41]   2/5         t     0.62        1
+  ours - stitch procrustes                                      5   -0.13     [-0.36, 0.10]   2/5         t     0.19     0.97
+  ours - stitch least squares                                   5    0.02     [-0.38, 0.41]   3/5         t     0.92        1
+  ours - CONTROL: stitch to random branch                       5   -0.38     [-0.98, 0.23]   1/5         t     0.16     0.94
+  ours - earlier CONTROL: random ramp + head                    5   -4.47    [-5.06, -3.88]   0/5         t  3.1e-05  0.00037
+  ours - earlier best fusion (rotation + ramp + head)           5   -3.41    [-4.29, -2.53]   0/5         t  0.00042   0.0046
+  ours - Parent A fine-tuned                                    5   -0.11     [-1.03, 0.81]   2/5         t     0.76        1
+  ours - Parent B fine-tuned                                    5    1.40      [0.84, 1.95]   5/5         t   0.0022    0.022
+  ours - MSOT pipeline (paper)                                  5   -1.02    [-1.96, -0.08]   0/5         t     0.04     0.28
+  ours - better fine-tuned parent                               5   -0.11     [-1.03, 0.81]   2/5         t     0.76        1
+  ours - ensemble (zero-shot)                                   5    1.40      [0.62, 2.18]   5/5         t   0.0076    0.061
+  least squares - ensemble (zero-shot)                          5    1.39      [0.83, 1.94]   5/5         t   0.0023    0.022
+
+  Ff100: final accuracy on Parent A's 100 classes  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  ours - stitch bures (unpaired)                                5    0.57     [-0.31, 1.46]   4/5         t     0.15     0.29
+  ours - stitch procrustes                                      5   -0.26     [-0.53, 0.01]   0/5         t    0.054     0.18
+  ours - stitch least squares                                   5   -0.12     [-0.46, 0.22]   2/5         t     0.38     0.38
+  ours - CONTROL: stitch to random branch                       5    0.83      [0.03, 1.64]   5/5         t    0.045     0.18

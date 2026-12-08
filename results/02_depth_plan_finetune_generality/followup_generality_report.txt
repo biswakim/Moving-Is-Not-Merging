@@ -1,0 +1,101 @@
+====================================================================================================
+SETTING: tin (tin, width base).  Retention = % of the better parent.
+====================================================================================================
+
+--- same initialisation (5 complete pairs; parents A 40.14%, B 37.40%) ---
+child                                  retention      acc    disp
+naive                                2.35 +- 0.55     0.95   0.618
+fac_bures_sinkhorn                  14.50 +- 3.49     5.82   0.378
+fac_bures_hungarian                 18.94 +- 2.74     7.59   0.344
+fac_bures_none                      18.45 +- 2.17     7.40   0.344
+fac_euclidean_sinkhorn               3.39 +- 0.45     1.36   0.524
+fac_euclidean_hungarian              3.38 +- 0.47     1.35   0.571
+fac_euclidean_none                   2.66 +- 0.38     1.07   0.587
+fac_identity_pad_sinkhorn           12.67 +- 1.98     5.08   0.381
+fac_identity_pad_hungarian          14.77 +- 2.97     5.92   0.356
+fac_identity_pad_none               13.51 +- 2.09     5.42   0.357
+fac_euclid_matched_sinkhorn         15.34 +- 3.71     6.15   0.381
+fac_euclid_matched_hungarian        20.99 +- 3.98     8.41   0.351
+fac_euclid_matched_none             19.99 +- 3.41     8.02   0.351
+tsweep_bures_t0.10                  92.70 +- 1.62    37.20   0.069
+tsweep_bures_t0.25                  74.57 +- 4.19    29.92   0.172
+tsweep_euclidean_t0.10              91.01 +- 2.41    36.52   0.117
+tsweep_euclidean_t0.25              41.54 +- 4.04    16.67   0.294
+tsweep_euclid_matched_t0.10         94.33 +- 2.00    37.86   0.070
+tsweep_euclid_matched_t0.25         77.76 +- 3.63    31.20   0.176
+resal_bures_none                    17.29 +- 1.71     6.94   0.348
+resal_euclidean_hungarian            3.42 +- 0.38     1.37   0.574
+macro_proportional                  14.09 +- 2.23     5.65   0.357
+
+  [tin/same] interpolation rule and step length  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  Bures - Euclidean, t=1/2 (pooled arms)                        5   14.15    [11.50, 16.81]   5/5         t  0.00012  0.00072
+  Bures - Euclidean, same t=0.10                                5    1.69     [-0.62, 4.00]   4/5         t     0.11     0.23
+  Bures - Euclidean, same t=0.25                                5   33.03    [25.02, 41.04]   5/5         t  0.00033   0.0017
+  Bures - matched Euclidean, t=1/2 (pooled)                     5   -1.48     [-4.10, 1.15]   1/5         t     0.19     0.23
+  Bures - matched Euclidean, t=0.25                             5   -3.20     [-6.57, 0.17]   1/5         t    0.058     0.23
+  Bures - matched Euclidean, t=0.10                             5   -1.63     [-3.47, 0.20]   0/5         t    0.069     0.23
+
+  [tin/same] alignment  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  bures: sinkhorn - none                                        5   -3.95    [-7.66, -0.24]   0/5  Wilcoxon    0.062     0.31
+  bures: hungarian - none                                       5    0.49     [-2.10, 3.09]   3/5         t     0.62        1
+  euclidean: sinkhorn - none                                    5    0.73      [0.50, 0.96]   5/5         t  0.00093   0.0056
+  euclidean: hungarian - none                                   5    0.72     [-0.30, 1.73]   4/5         t     0.12     0.48
+  identity_pad: sinkhorn - none                                 5   -0.84     [-2.65, 0.97]   3/5  Wilcoxon     0.81        1
+  identity_pad: hungarian - none                                5    1.26     [-1.99, 4.51]   4/5         t     0.34        1
+
+  [tin/same] baselines  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  full pipeline - naive averaging                               5   12.15     [8.06, 16.23]   5/5         t   0.0012   0.0012
+  FGW - proportional (Bures, none)                              5    4.36      [3.15, 5.57]   5/5         t  0.00057   0.0011
+  global Euclidean weight at the Bures t=1/4 displacement (interpolated): 75.6% vs Bures 74.6%;  displacement ratio Bures/Euclidean at t=1/2: 0.59
+
+--- cross initialisation (5 complete pairs; parents A 40.14%, B 37.40%) ---
+child                                  retention      acc    disp
+naive                                2.13 +- 0.52     0.85   0.631
+fac_bures_sinkhorn                  13.71 +- 4.30     5.49   0.400
+fac_bures_hungarian                  9.09 +- 4.01     3.64   0.367
+fac_bures_none                       8.98 +- 3.38     3.60   0.368
+fac_euclidean_sinkhorn               3.12 +- 0.83     1.25   0.537
+fac_euclidean_hungarian              2.36 +- 0.65     0.95   0.586
+fac_euclidean_none                   2.34 +- 0.88     0.94   0.602
+fac_identity_pad_sinkhorn           11.97 +- 2.68     4.80   0.403
+fac_identity_pad_hungarian           7.55 +- 3.17     3.02   0.378
+fac_identity_pad_none                6.83 +- 2.55     2.74   0.380
+fac_euclid_matched_sinkhorn         14.86 +- 2.52     5.96   0.402
+fac_euclid_matched_hungarian        15.57 +- 2.85     6.24   0.373
+fac_euclid_matched_none             18.60 +- 4.39     7.46   0.374
+tsweep_bures_t0.10                  91.10 +- 2.44    36.56   0.074
+tsweep_bures_t0.25                  63.13 +- 5.88    25.32   0.184
+tsweep_euclidean_t0.10              91.57 +- 2.37    36.75   0.120
+tsweep_euclidean_t0.25              44.62 +- 1.85    17.91   0.301
+tsweep_euclid_matched_t0.10         94.14 +- 2.20    37.78   0.075
+tsweep_euclid_matched_t0.25         76.30 +- 3.01    30.61   0.187
+resal_bures_none                    11.91 +- 2.72     4.79   0.366
+resal_euclidean_hungarian            2.88 +- 0.31     1.15   0.584
+macro_proportional                   7.12 +- 1.85     2.85   0.380
+
+  [tin/cross] interpolation rule and step length  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  Bures - Euclidean, t=1/2 (pooled arms)                        5    7.99     [3.54, 12.43]   5/5         t   0.0076    0.015
+  Bures - Euclidean, same t=0.10                                5   -0.47     [-1.84, 0.90]   2/5         t     0.39     0.39
+  Bures - Euclidean, same t=0.25                                5   18.51    [11.53, 25.50]   5/5         t   0.0018   0.0054
+  Bures - matched Euclidean, t=1/2 (pooled)                     5   -5.75    [-6.95, -4.55]   0/5         t  0.00018    0.001
+  Bures - matched Euclidean, t=0.25                             5  -13.17   [-16.95, -9.38]   0/5         t  0.00064   0.0026
+  Bures - matched Euclidean, t=0.10                             5   -3.04    [-3.65, -2.42]   0/5         t  0.00017    0.001
+
+  [tin/cross] alignment  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  bures: sinkhorn - none                                        5    4.73      [3.43, 6.02]   5/5  Wilcoxon    0.062     0.31
+  bures: hungarian - none                                       5    0.11     [-2.14, 2.36]   3/5         t      0.9        1
+  euclidean: sinkhorn - none                                    5    0.78     [-0.12, 1.68]   4/5         t    0.073     0.31
+  euclidean: hungarian - none                                   5    0.02     [-1.00, 1.04]   2/5         t     0.96        1
+  identity_pad: sinkhorn - none                                 5    5.14      [3.80, 6.49]   5/5         t  0.00045   0.0027
+  identity_pad: hungarian - none                                5    0.72     [-0.71, 2.14]   4/5         t     0.23      0.7
+
+  [tin/cross] baselines  (Holm within family)
+  comparison                                                    n    diff            95% CI   wins     test        p   p_holm
+  full pipeline - naive averaging                               5   11.58     [6.71, 16.45]   5/5         t   0.0027   0.0054
+  FGW - proportional (Bures, none)                              5    1.86     [-0.27, 3.98]   4/5         t    0.072    0.072
+  global Euclidean weight at the Bures t=1/4 displacement (interpolated): 75.0% vs Bures 63.1%;  displacement ratio Bures/Euclidean at t=1/2: 0.61
